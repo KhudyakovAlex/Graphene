@@ -1,0 +1,37 @@
+{
+  "name": "@graphene/core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first Vue 3 design system",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": [
+    "src/styles",
+    "src/tokens",
+    "src/components",
+    "src/index.ts",
+    "src/assets/fonts"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles/index.css"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @graphene/examples",
+    "examples:build": "npm run build --workspace @graphene/examples"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "vite": "^8.2.1",
+    "vue": "^3.5.41"
+  },
+  "workspaces": [
+    "examples"
+  ]
+}
