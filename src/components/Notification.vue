@@ -1,22 +1,32 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import Icon from "./Icon.vue";
+import type { IconName } from "./icons";
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     tone: "info" | "success" | "warning" | "danger";
     message: string;
-    close?: boolean;
     density?: "default" | "compact";
+    close?: boolean;
   }>(),
-  { close: true, density: "default" },
+  { density: "default", close: true },
 );
 defineEmits<{ close: [] }>();
+
+const icon = computed((): IconName => `status-${props.tone}`);
+const lines = computed(() => props.message.split("\n"));
 </script>
 
 <template>
-  <div class="g-note" role="status" data-kind="notification" :data-tone="tone" :data-density="density">
-    <span>{{ message }}</span>
-    <button v-if="close" class="g-note__close g-button" data-family="icon" data-size="s" type="button" @click="$emit('close')">
+  <div class="g-feedback" role="status" data-kind="notification" :data-tone="tone" :data-density="density">
+    <span class="g-feedback__icon" :data-tone="tone">
+      <Icon :name="icon" />
+    </span>
+    <div class="g-feedback__text">
+      <p v-for="(line, index) in lines" :key="index" class="g-text-body-s">{{ line }}</p>
+    </div>
+    <button v-if="close" class="g-feedback__close" type="button" aria-label="Закрыть" @click="$emit('close')">
       <Icon name="close" />
     </button>
   </div>

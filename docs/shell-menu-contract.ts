@@ -1,6 +1,6 @@
 /**
  * Контракт оболочки и меню ASUNO / Dominion.
- * Источник: DS_Test, сентябрь 2026.
+ * Источник: DS_Graphene, сентябрь 2026.
  *
  * Имена = компоненты кита. --color-* канон.
  * g-* в проде — только мост: --g-bg-base: var(--color-bg-canvas).
@@ -18,8 +18,8 @@ export type MenuDensity = "expanded" | "collapsed";
 /** Menu_toggle. View=List | View=Grid. Default List. */
 export type MenuToggleView = "list" | "grid";
 
-/** Ось State в ките. Focus — :focus-visible кольцо 2 px, не отдельный вариант. */
-export type MenuNavState = "default" | "hover" | "selected" | "disabled";
+/** Ось State. Pressed — пока зажат, не текущий маршрут. */
+export type MenuNavState = "default" | "hover" | "focus" | "pressed" | "disabled";
 
 /** Menu_list_item_L / M / S. Одинаковый State. Active — пункт меню, не Pressed кнопки. */
 export type MenuListState = "default" | "hover" | "focus" | "disabled" | "active";
@@ -97,6 +97,7 @@ export type MenuVersion = {
   product: string;
   /** TEXT Build#530:2 */
   build: string;
+  /** Группа Logo под Build. Не слот: знак AWADA, color/fg/secondary, 96×9.29. */
 };
 
 export type MenuPanels = {
@@ -224,7 +225,8 @@ export const TEXT_SELECTION_FG = "color/fg/on-brand" as const;
 export const MENU_NAV_STROKE_TOKEN = "color/border/muted" as const;
 export const MENU_NAV_SURFACE_TOKEN = "color/bg/surface" as const;
 export const MENU_NAV_HOVER_TOKEN = "color/bg/surface-hover" as const;
-export const MENU_NAV_SELECTED_TOKEN = "color/bg/selected" as const;
+/** Pressed. В файле State=Pressed, color/bg/surface-pressed. */
+export const MENU_NAV_PRESSED_TOKEN = "color/bg/surface-pressed" as const;
 export const MENU_NAV_DISABLED_FG = "color/fg/disabled" as const;
 
 export const OVERLAY_SCRIM_TOKEN = "color/bg/overlay" as const;

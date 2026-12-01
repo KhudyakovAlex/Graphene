@@ -1,6 +1,6 @@
 /**
  * Контракт Selection ASUNO / Dominion.
- * Источник: DS_Test, 03 Selection, сентябрь 2026.
+ * Источник: DS_Graphene, 03 Selection, сентябрь 2026.
  *
  * Атом = контроль без лейбла. Read-only ≠ Disabled.
  * Toggle_item — контроль. Toggle_switch только внутри.
@@ -12,7 +12,7 @@
 
 export type SelectionKind = "checkbox" | "radio" | "toggle" | "switcher";
 
-/** Radio 16 = Radio-button. Radio 24 = Radio-button_style. Один API. */
+/** Radio 16 = Radio-button_16. Radio 24 = Radio-button_24. Один API. */
 export type RadioSize = 16 | 24;
 
 /**
@@ -93,14 +93,22 @@ export type SwitcherItemProps = {
 };
 
 export const CHECKBOX_SIZE = 20;
+export const RADIO_24_OVAL = 20;
+export const RADIO_24_DOT = 10;
 export const TOGGLE_ITEM_SIZE = { w: 28, h: 16 } as const;
 export const TOGGLE_SWITCH_SIZE = 12;
 export const FOCUS_RING_PX = 2;
 
 export const SELECTION_TOKEN = {
-  checked: "color/bg/selected",
+  checkboxMark: "color/fg/primary",
+  radioDot: "color/fg/primary",
   toggleOn: "color/status/success",
+  toggleOnHover: "color/status/success_hover",
+  switcherOff: "color/bg/selected",
   surfaceReadonly: "color/bg/disabled",
-  markReadonly: "color/fg/primary",
+  markReadonly: "color/fg/tertiary",
   markDisabled: "color/fg/disabled",
+  borderDefault: "color/border/default",
+  borderSubtle: "color/border/subtle",
+  hoverFill: "color/bg/surface-hover",
 } as const;

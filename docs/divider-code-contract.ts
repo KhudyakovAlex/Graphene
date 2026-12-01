@@ -1,6 +1,6 @@
 /**
  * Контракт Divider ASUNO / Dominion.
- * Источник: DS_Test, 11 Divider, сентябрь 2026.
+ * Источник: DS_Graphene, 11 Divider, сентябрь 2026.
  *
  * Divider — сет Orientation. 1 px color/border/subtle.
  * Не Field, не Tree_guide, не Cell.

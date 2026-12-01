@@ -1,6 +1,6 @@
 # Таблицы ASUNO — контракт для кода
 
-Источник: дизайн-система **DS_Test**, сентябрь 2026.
+Источник: дизайн-система **DS_Graphene**, сентябрь 2026.
 Шрифт: **IBM Plex Sans**. Сетка: **4 px**.
 
 Один набор слотов ячейки, **три сборки**. Не сводить журнал и справочник к шкафам.
@@ -89,7 +89,7 @@ type ActionId = "map" | "edit" | "trash";
 |---|---|---|
 | `fixed` | checkbox, иконка журнала, hide, тип/активно в расписании | всегда `px`, от экрана не сжимается |
 | `flex` | текст, статус с лейблом, toggle | делит **остаток** после fixed и hug; `grow` по умолчанию `1`; **обязателен `minPx`** |
-| `hug` | только `action_cell` | по числу видимых иконок: `n×24 + (n−1)×4 + 12×2` |
+| `hug` | только `action_cell` | по числу видимых иконок: `n×24 + (n−1)×4 + 12×2`. Трек колонки на 1px шире: правая рамка ячейки внутри border-box, иначе кнопки обрезаются и ячейка рисует многоточие |
 
 На узком экране без `minPx` flex-колонка схлопнется в ноль.
 
@@ -172,6 +172,11 @@ Checkbox и status без лейбла: **8 px**.
 
 - Высота **40**, как тело.
 - `header: "filter"` — только `matrix` и `journal` (сортировка + фильтр значений + `Icon/view--off` скрытие колонки).
+- Иконки шапки — кнопки, не голые глифы: `Button_icon_M` 24×24 (скрытие, сортировка, фильтр) и `Button_arrow_S` 20×20. Зазор между ними 2, как у auto-layout ячейки.
+- Покой `Cell_Header` и `Cell_Header_Filter` (Default и Hide): `color/bg/surface`.
+- Hover: снизу `color/bg/surface`, сверху `color/bg/selected`. Active: снизу `color/bg/surface`, сверху `color/bg/surface-hover`. Верхняя заливка полупрозрачная.
+- Журнал, колонка «№»: скрытие есть. Фильтр, сортировка и стрелка настроек выключены (`settings: false`).
+- Шапка липкая внутри скролл-порта таблицы: при прокрутке строк остаётся на месте.
 - BOOLEAN `button_icon_view`: в Type=Default — `Icon/view--off` (спрятать колонку). В Type=Hide — `Icon/view` (вернуть колонку). Тело Hide без контента.
 - Справочник и расписание — `header: "plain"`, без иконок фильтра.
 - Скрытая колонка журнала: шапка `filter` + `Type=Hide`, тело `kind: "hide"`, ширина 24.
@@ -180,20 +185,23 @@ Checkbox и status без лейбла: **8 px**.
 
 ### Column_settings
 
-Панель колонки на `color/bg/surface`. Не часть `TableKind`. Не фиксированные 248.
+Панель колонки на `color/bg/surface-raised`. Не часть `TableKind`. Мастер 248. В таблице ширина колонки, не константа.
 
 | | Правило |
 |---|---|
 | Триггер | hover на стрелку вниз (`Button_arrow_S`) в `Cell_Header_Filter` |
 | Ширина | **равна ширине колонки**. Мин. 216. Поля внутри `STRETCH` |
 | Позиция | сразу под ячейкой шапки, `left` колонки |
-| Scrim | `color/bg/overlay` на **весь экран**, кроме этой ячейки шапки (она поверх, State=`Hover`) |
-| Закрытие | уход курсора / клик по scrim / Escape |
+| Scrim | **нет**. Как Popover: страница живая, затемнения нет |
+| Закрытие | уход курсора / Escape |
+
+Тень: два drop, `color/shadow/overlay`, смещение 2 / 8, радиус 6 / 24.
 
 | Слот | BOOLEAN | Что |
 |---|---|---|
-| `Sort_asc` / `Sort_desc` | `Sort` | `Menu_list_item_S` |
+| `Sort_asc` / `Sort_desc` | `Sort` | `Menu_list_item_S`, правая иконка скрыта, заливка покоя пустая |
 | `Filter` | `Filter` | заголовок, два `Text_input_leftlabel_S`, `Values`, `Actions` |
+| `Values` | — | «Всё» снаружи. Список на `color/bg/sunken`, pad 8, gap 8, высота по содержимому. Скролл — CSS, §13 |
 | `Hide` | `Hide` | `Menu_list_item_S` + `Icon/view--off` |
 
 В коде: якорь = `th` колонки. Не центр экрана и не ширина 248.
@@ -276,47 +284,17 @@ td[data-status="danger"] {
   color: var(--color-fg-danger);
 }
 
-/* Fade_bottom — не DOM-прямоугольник. Цвет = Plate, не сырой #171717. */
 .table-scroll {
   overflow: auto;
   position: relative;
 }
-
-.table-scroll[data-fade="true"]::after {
-  content: "";
-  position: sticky;
-  bottom: 0;
-  display: block;
-  height: 48px;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    var(--color-bg-surface) 20%,
-    transparent 86%
-  );
-}
 ```
-
-Альтернатива без привязки к цвету темы: `mask-image` на контейнере строк. Фейд тогда совпадёт с Light и Dark сам.
 
 ---
 
-## 10. Fade_bottom
+## 10. Низ таблицы
 
-В макете это слой `Rectangle 266` внизу таблицы: **48 px**, градиент в прозрачность, чтобы обрезанные строки не обрывались кромкой.
-
-Это **поведение скролл-порта**, не атом и не Vue-компонент.
-
-| | Правило |
-|---|---|
-| Код | CSS на `.table-scroll` (`::after` или `mask-image`). Не `<div class="rectangle-266">` |
-| Цвет | `color/bg/surface` — тот же, что Plate. Не сырой `#171717`, не `canvas` |
-| Высота | **48 px** |
-| Когда | `scrollHeight > clientHeight` и скролл не у нижнего края |
-| Когда нет | контент влезает целиком; `Empty=true`; долистали до конца |
-| Макет | слой `Fade_bottom` внутри родителя таблицы, BOOLEAN `overflow`. Не публиковать как компонент кита |
-
-`pointer-events: none` — фейд не перехватывает клики по строке и скроллбар.
+Градиента внизу таблицы **нет**. Обрезанные строки обрываются кромкой скролл-порта. Не рисовать `Fade_bottom`, `Rectangle 266`, `::after` с `linear-gradient` и не тащить фейд пропом.
 
 ---
 
@@ -336,8 +314,8 @@ td[data-status="danger"] {
 | Цвет warning/info на тексте журнала | Тон уже на строке; красный только у `tone: danger` |
 | Status в «Режим управления» | Это не сигнал, обычный `text` |
 | `map` в действиях расписания | Только edit + trash |
-| `Rectangle 266` как компонент | Это CSS скролла, не атом. В макете — `Fade_bottom` |
-| Фейд сырым `#171717` | Не совпадёт с Light и с текущим `surface` |
+| `Fade_bottom` / градиент внизу таблицы | Нет. Кромка скролл-порта без фейда |
+| `Rectangle 266` как компонент | Не атом и не CSS-градиент |
 | `Scroll` как Vue-компонент | Это CSS скроллбара, не атом в разметке |
 | Бегунок 17 px | Слишком толстый для этого кита |
 | Только 4 px без hover 8 | Мышью не взять |
@@ -346,7 +324,7 @@ td[data-status="danger"] {
 | «Настройки колонки» сборкой кадров | Один `Column_settings` |
 | Confirm без scrim на сцене | Модалка затемняет весь экран, `color/bg/overlay` |
 | `Column_settings` фикс. 248 и по центру | Ширина и `left` = колонка; триггер — стрелка вниз |
-| Затемнять шапку открытой колонки | Эта `th` поверх scrim, State=Hover |
+| Scrim на `Column_settings` | Нет. Как Popover. Закрытие — курсор / Esc |
 | Scrim внутри Confirm / Dialog | Затемнение — сцена, не панель |
 
 ---
@@ -363,10 +341,9 @@ td[data-status="danger"] {
 | `Body` | строки Cell / Cell_Status / Toggle / action | `TableModel.rows` |
 | `Row_total` | Label, Value_* | `row.kind = "total"` |
 | `Data_grid_empty` | Title, Supporting | `g-data-grid__empty` |
-| `Fade_bottom` | overflow | CSS скролл-порта, §10. Не слот в `rows` |
 
 `Empty=true` → `Body=false`. Kind матрицы / журнала / каталога не класть на родителя.
-`Empty=true` → фейд выключен. Scroll не рисуется, если скролла нет.
+Scroll не рисуется, если скролла нет. Градиента внизу нет, §10.
 
 `Data_grid_toolbar` Title — заголовок **виджета**, не страницы. Страница всегда `Header_screen` (§14).
 
@@ -387,7 +364,6 @@ td[data-status="danger"] {
 | Высота бегунка | пропорциональна `visible / content`. 74 и 80 в макете — пример, не константа |
 | Ось | вертикаль у таблиц и списков. Горизонталь — те же 4 / 8, если колонки не влезли |
 | Когда нет | контент влезает; `Empty=true` |
-| Fade | фейд не перехватывает скроллбар (`pointer-events: none`, §10) |
 
 ### Хватает ли 4 px для web
 
@@ -434,8 +410,6 @@ type DataGridChrome = {
   section?: { title: string } | null;
   total?: { label: string; values: string[] } | null;
   empty?: { title: string; supporting: string } | null;
-  /** CSS скролл-порта. Не DOM-слой. false если empty или контент влезает. */
-  fade?: boolean;
 };
 ```
 
@@ -477,8 +451,8 @@ type DataGridChrome = {
 | Токен | `color/bg/overlay` → `--color-bg-overlay` (чёрный **80%**, Dark и Light) |
 | Куда | слой `Scrim` на **сцене**, `position: fixed; inset: 0`. Не внутри компонента панели |
 | Когда | модальное окно открыто |
-| Когда нет | `Popover` (меню, тултип) — без затемнения |
-| `Column_settings` | scrim **есть**, но ячейка шапки колонки **не** затемняется — она поверх scrim |
+| Когда нет | `Popover` (меню, тултип) и `Column_settings` — без затемнения |
+| `Column_settings` | **нет**. Закрытие — уход курсора / Escape |
 | Клик по scrim | закрывает default Confirm / Dialog. Confirm Danger — только кнопки, не scrim |
 
 ```css
@@ -538,7 +512,7 @@ Hover точки графика. Не `Notification`, не `Banner`, не `Event
 | | Правило |
 |---|---|
 | Когда | наведение на серию / точку. Значение + имя серии + фаза |
-| Когда нет | ответ на команду — toast · 05; состояние страницы — Banner · 05; карточка лога с датой — Event · 08 |
+| Когда нет | ответ на команду — toast · 05; состояние страницы — Banner · 05; карточка лога с датой — Event · 05 |
 | Оси | нет. Не Density, не Tone, не State |
 | Слоты | TEXT `value` · `series` · `phase` (`value#560:1`, `series#560:2`, `phase#560:3`) |
 | Якорь | точка серии, не ячейка таблицы |

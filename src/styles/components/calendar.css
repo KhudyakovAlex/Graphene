@@ -1,0 +1,260 @@
+/* DS_Graphene, 12 DatePicker · Calendar.
+   36px day / 1px stroke / 10px year pad / 58px year / 32px nav slot / 280 month / 328 panel / 28px DatePicker footer / 36px Calendar Card row — нет в шкале.
+   DatePicker Calendars Row 24/24/8/24 (534:21678). Calendar Card footer 20/40/40/40, gap 32 (241:15566).
+   Calendar (534:21677), Calendar Card (244:8841) и Day_Building_Blocks — radius/control.
+   radius/none: Enabled Range weekdays=Default (244:7141), Enabled Range weekdays=Yes (562:25576, radius/none),
+   Disabled Range weekdays=Default (562:25298). */
+.g-day {
+  box-sizing: border-box;
+  width: var(--space-40);
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-fg-primary);
+  cursor: pointer;
+}
+.g-day[data-weekday="yes"] { color: var(--color-fg-tertiary); }
+.g-day[data-type="today"] {
+  color: var(--color-fg-brand);
+  box-shadow: inset 0 0 0 1px var(--color-fg-brand);
+}
+.g-day[data-type="range"] {
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-fg-primary);
+  box-shadow: none;
+}
+.g-day:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not(:disabled):hover:not(:active),
+.g-day[data-preview="hovered"] {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-fg-primary);
+  box-shadow: none;
+}
+.g-day[data-type="today"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not(:disabled):hover:not(:active),
+.g-day[data-type="today"][data-preview="hovered"] {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-fg-primary);
+  box-shadow: inset 0 0 0 1px var(--color-fg-brand);
+}
+.g-day[data-type="range"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not(:disabled):hover:not(:active),
+.g-day[data-type="range"][data-preview="hovered"] {
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-fg-primary);
+  box-shadow: inset 0 0 0 1px var(--color-fg-brand);
+}
+.g-day:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not(:disabled):active,
+.g-day[data-preview="pressed"],
+.g-day[data-type="today"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not(:disabled):active,
+.g-day[data-type="today"][data-preview="pressed"],
+.g-day[data-type="range"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not(:disabled):active,
+.g-day[data-type="range"][data-preview="pressed"] {
+  background: var(--color-bg-brand);
+  color: var(--color-fg-on-brand);
+  box-shadow: none;
+}
+.g-day[data-preview="focused"] {
+  background: transparent;
+  color: var(--color-fg-primary);
+  box-shadow: none;
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-day[data-type="today"][data-preview="focused"] {
+  color: var(--color-fg-brand);
+  box-shadow: inset 0 0 0 1px var(--color-fg-brand);
+}
+.g-day[data-type="range"][data-preview="focused"] {
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-fg-primary);
+}
+.g-day:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not(:disabled):focus-visible {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-day:disabled,
+.g-day[data-state="disabled"],
+.g-day[data-weekday="yes"]:disabled,
+.g-day[data-weekday="yes"][data-state="disabled"] {
+  background: transparent;
+  color: var(--color-fg-disabled);
+  box-shadow: none;
+  outline: none;
+  cursor: default;
+}
+.g-day[data-type="today"]:disabled,
+.g-day[data-type="today"][data-state="disabled"] {
+  box-shadow: inset 0 0 0 1px var(--color-fg-disabled);
+}
+.g-day[data-type="range"]:disabled,
+.g-day[data-type="range"][data-state="disabled"] {
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-fg-disabled);
+  box-shadow: none;
+}
+.g-day[data-type="range"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not(:disabled):not(:hover):not(:active):not(:focus-visible),
+.g-day[data-type="range"][data-preview="enabled"],
+.g-day[data-type="range"][data-state="disabled"],
+.g-day[data-type="range"]:disabled {
+  border-radius: var(--radius-none);
+}
+.g-day-empty { width: var(--space-40); height: 36px; }
+.g-month-box {
+  width: 280px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.g-month-box__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--space-32);
+}
+.g-month-box__nav-slot { width: 32px; height: 32px; flex: none; }
+.g-month-box__caption {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-fg-primary);
+  cursor: pointer;
+}
+.g-month-box__caption:focus-visible,
+.g-year:focus-visible {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-month {
+  display: grid;
+  grid-template-columns: repeat(7, var(--space-40));
+  row-gap: var(--space-8);
+}
+.g-month--head { row-gap: 0; }
+/* Сетка дней: те же 7×40 и row-gap 8, что у .g-month. Ряд — role=row, бокс не ломает колонки. */
+.g-month-days {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-8);
+}
+.g-month__row {
+  display: grid;
+  grid-template-columns: repeat(7, var(--space-40));
+}
+.g-month__wd {
+  display: grid;
+  place-items: center;
+  height: var(--size-control-sm);
+  color: var(--color-fg-secondary);
+}
+.g-years {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 280px;
+  padding: 10px;
+}
+.g-years__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+.g-year {
+  height: 58px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--color-fg-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.g-year__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 45px;
+  height: var(--space-24);
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-control);
+}
+.g-year:hover .g-year__pill {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-fg-primary);
+}
+.g-year[data-current="true"] { color: var(--color-fg-primary); }
+.g-year[data-current="true"] .g-year__pill {
+  background: var(--color-bg-surface-pressed);
+  color: var(--color-fg-primary);
+}
+
+.g-picker {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+.g-picker__trigger { flex: none; }
+.g-picker__trigger:not(:disabled) { color: var(--color-fg-primary); }
+.g-picker__panel {
+  box-sizing: border-box;
+  width: 328px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface-muted);
+  box-shadow:
+    0 var(--space-2) 6px var(--color-shadow-overlay),
+    0 var(--space-8) var(--space-24) var(--color-shadow-overlay);
+}
+.g-picker__body { padding: var(--space-24) var(--space-24) var(--space-8); }
+.g-picker__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-12);
+  padding: 28px var(--space-24);
+}
+.g-card {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface-muted);
+  color: var(--color-fg-primary);
+}
+.g-card__months {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--space-40);
+  padding: 36px var(--space-40) var(--space-8);
+}
+.g-card__footer {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-32);
+  width: 0;
+  min-width: 100%;
+  padding: var(--space-20) var(--space-40) var(--space-40);
+}
+.g-card__footer .g-divider[data-orientation="horizontal"] { width: 100%; }
+.g-card__bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-32);
+}
+.g-card__range { max-width: 100%; color: var(--color-fg-primary); }
+.g-card__actions { display: flex; align-items: center; gap: var(--space-12); }

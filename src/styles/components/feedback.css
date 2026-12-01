@@ -1,0 +1,136 @@
+.g-feedback {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  border-radius: var(--radius-none);
+  color: var(--color-fg-primary);
+  /* Shadow/overlay, 05 Feedback. Blur 6px is not on the space scale. */
+  box-shadow:
+    inset 0 calc(-1 * var(--space-2)) 0 var(--color-status-info),
+    0 var(--space-2) 6px var(--color-shadow-overlay),
+    0 var(--space-8) var(--space-24) var(--color-shadow-overlay);
+}
+.g-feedback[data-kind="notification"] { width: 338px; }
+.g-feedback[data-kind="banner"] { width: 800px; }
+.g-feedback[data-kind="notification"][data-density="default"],
+.g-feedback[data-kind="banner"] {
+  flex-direction: column;
+  /* 36px — right pad of the absolute Close, Notification Default and Banner. Not on the space scale. */
+  padding: var(--space-12) 36px var(--space-20) var(--space-20);
+}
+.g-feedback[data-kind="notification"][data-density="compact"] {
+  flex-direction: row;
+  padding: var(--space-12) var(--space-12) var(--space-20) var(--space-12);
+}
+.g-feedback[data-tone="info"] { background: var(--color-bg-info-subtle); }
+.g-feedback[data-tone="success"] {
+  background: var(--color-bg-success-subtle);
+  box-shadow:
+    inset 0 calc(-1 * var(--space-2)) 0 var(--color-status-success),
+    0 var(--space-2) 6px var(--color-shadow-overlay),
+    0 var(--space-8) var(--space-24) var(--color-shadow-overlay);
+}
+.g-feedback[data-tone="warning"] {
+  background: var(--color-bg-warning-subtle);
+  box-shadow:
+    inset 0 calc(-1 * var(--space-2)) 0 var(--color-status-warning),
+    0 var(--space-2) 6px var(--color-shadow-overlay),
+    0 var(--space-8) var(--space-24) var(--color-shadow-overlay);
+}
+.g-feedback[data-tone="danger"] {
+  background: var(--color-bg-danger-subtle);
+  box-shadow:
+    inset 0 calc(-1 * var(--space-2)) 0 var(--color-status-danger),
+    0 var(--space-2) 6px var(--color-shadow-overlay),
+    0 var(--space-8) var(--space-24) var(--color-shadow-overlay);
+}
+.g-feedback__text {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+}
+.g-feedback__text > .g-text-body-s { margin: 0; }
+/* Body/S paragraphSpacing (4px = --space-4) */
+.g-feedback__text > .g-text-body-s + .g-text-body-s { margin-top: var(--space-4); }
+.g-feedback[data-density="default"] .g-feedback__text,
+.g-feedback[data-kind="banner"] .g-feedback__text { align-self: stretch; }
+.g-feedback[data-density="compact"] .g-feedback__text { flex: 1 1 auto; min-width: 0; }
+.g-feedback__icon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  flex: none;
+}
+.g-feedback__icon .g-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.g-feedback__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--color-fg-secondary);
+  cursor: pointer;
+}
+.g-feedback__close .g-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.g-feedback__close:focus-visible {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-feedback[data-density="default"] > .g-feedback__close,
+.g-feedback[data-kind="banner"] > .g-feedback__close {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-12);
+}
+
+/* 186px / 5px gap: DS_Graphene, 05 Feedback / Event — 5 не в шкале space. */
+.g-event {
+  box-sizing: border-box;
+  width: 186px;
+  padding: var(--space-8) var(--space-12) var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: var(--radius-none);
+  background: var(--color-bg-surface-muted);
+  box-shadow: inset 0 0 0 0.5px var(--color-border-default);
+}
+.g-event[data-state="error"] {
+  background: var(--color-bg-danger-subtle);
+  box-shadow: none;
+}
+.g-event__name {
+  margin: 0;
+  color: var(--color-fg-primary);
+}
+.g-event[data-state="error"] .g-event__name {
+  color: var(--color-status-danger);
+}
+.g-event__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  color: var(--color-fg-secondary);
+}
+
+.g-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg-overlay);
+}
+.g-overlay--inline {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  padding: var(--space-24);
+}

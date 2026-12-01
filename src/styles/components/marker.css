@@ -1,0 +1,125 @@
+/* DS_Graphene, 08 Marker. Кадр мастера 355×136: reach 83 + карточка 272, плечо 32 + карточка 104. Обводка 2 снаружи, Shadow/window. */
+.g-marker {
+  --g-marker-accent: var(--color-marker-sunrise);
+  /* 272px: Frame 328. 83px: внешний край кадра до карточки. 83 не кратно 4, поэтому кадр 355 мимо сетки. */
+  --g-marker-card: 272px;
+  --g-marker-reach: 83px;
+  --g-marker-stem: 34px;
+  position: relative;
+  width: calc(var(--g-marker-reach) + var(--g-marker-card));
+  filter: drop-shadow(0 var(--space-4) var(--space-16) var(--color-shadow-window));
+}
+.g-marker[data-type="warning"] { --g-marker-accent: var(--color-marker-warning); }
+.g-marker[data-type="danger"] { --g-marker-accent: var(--color-marker-danger); }
+.g-marker[data-type="info"] { --g-marker-accent: var(--color-marker-sunrise); }
+.g-marker[data-position^="bottom"] { padding-top: var(--space-32); }
+.g-marker[data-position^="top"] { padding-bottom: var(--space-32); }
+.g-marker__pin {
+  position: absolute;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+}
+.g-marker[data-position$="right"] .g-marker__pin { left: 0; }
+.g-marker[data-position$="left"] .g-marker__pin { right: 0; }
+.g-marker[data-position^="bottom"] .g-marker__pin { top: 0; }
+.g-marker[data-position^="top"] .g-marker__pin { bottom: 0; }
+/* 1.1667px: Oval 81, stroke inside. Не в шкале. */
+.g-marker__ring {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1.1667px solid var(--g-marker-accent);
+  border-radius: var(--radius-full);
+}
+/* 14px и 7px: Oval 80 по центру пина 28. */
+.g-marker__dot {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--g-marker-accent);
+}
+/* 34px: Line 59 доходит до y 33.45. SVG локально вправо-вниз, позиция зеркалит внутрь. */
+.g-marker__stem {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  width: var(--g-marker-reach);
+  height: var(--g-marker-stem);
+  color: var(--g-marker-accent);
+  pointer-events: none;
+}
+.g-marker[data-position="bottom-right"] .g-marker__stem { top: 0; left: 0; }
+.g-marker[data-position="bottom-left"] .g-marker__stem {
+  top: 0;
+  left: 100%;
+  transform: scaleX(-1);
+  transform-origin: top left;
+}
+.g-marker[data-position="top-right"] .g-marker__stem {
+  bottom: calc(var(--g-marker-stem) * -1);
+  left: 0;
+  transform: scaleY(-1);
+  transform-origin: top left;
+}
+.g-marker[data-position="top-left"] .g-marker__stem {
+  bottom: calc(var(--g-marker-stem) * -1);
+  left: 100%;
+  transform: scale(-1, -1);
+  transform-origin: top left;
+}
+.g-marker__card {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--g-marker-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background: transparent;
+}
+.g-marker[data-position$="right"] .g-marker__card { margin-left: var(--g-marker-reach); }
+/* 2px снаружи только у стороны к пину. Frame 328: right — left 2, left — right 2. */
+.g-marker__card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--space-2);
+  background: var(--g-marker-accent);
+  pointer-events: none;
+}
+.g-marker[data-position$="right"] .g-marker__card::before { left: calc(var(--space-2) * -1); }
+.g-marker[data-position$="left"] .g-marker__card::before { right: calc(var(--space-2) * -1); }
+.g-marker__head {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex: none;
+  /* 28px: Frame 80. Display/S в браузере выше 20, слот шапки остаётся 28. */
+  height: var(--size-control-sm);
+  max-height: var(--size-control-sm);
+  padding: var(--space-4) var(--space-12);
+  background: var(--g-marker-accent);
+  color: var(--color-marker-on);
+}
+.g-marker__row {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  /* 36px: Event, FIXED. Button_windows_M. Нет в core.scale. */
+  height: 36px;
+  /* 56px: правый отступ строки в файле. Слот шире кнопки 36. Не в шкале space. */
+  padding: var(--space-12) 56px var(--space-12) var(--space-12);
+  background: var(--color-bg-surface);
+  color: var(--g-marker-accent);
+}
+.g-marker__row .g-text-body-m { flex: 1 1 auto; min-width: 0; }
+.g-marker__close {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}

@@ -1,6 +1,6 @@
 /**
  * Контракт Overlay ASUNO / Dominion.
- * Источник: DS_Test, 07 Overlay, сентябрь 2026.
+ * Источник: DS_Graphene, 07 Overlay, сентябрь 2026.
  *
  * Popover ≠ Dialog ≠ Confirm ≠ Form.
  * Scrim — сцена, не панель. Панель 452.

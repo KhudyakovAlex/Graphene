@@ -1,8 +1,15 @@
 /**
- * Контракт кнопок ASUNO / Dominion.
- * Источник: DS_Test, 01 Button, октябрь 2026.
+ * Контракт кнопок Graphene.
+ * Источник: DS_Graphene, 01 Button — сеты, геометрия, цвет, интерактивность.
  *
- * Размер — отдельный сет, не ось. Pressed — слово кнопки, не Active дерева.
+ * Размер — отдельный сет, не ось. У Button_arrow только S и L.
+ * Pressed — слово кнопки, не Active дерева.
+ *
+ * Заливка, первое совпадение: disabled → loading → pressed → hover → default.
+ * Pressed не смешивается с Hover. После отпускания при курсоре на кнопке снова Hover.
+ * Focus — рамка 2px снаружи, зазор 1px. Может стоять вместе с default, hover и pressed.
+ * Disabled и Loading не принимают hover, pressed и focus. Loading — только спиннер.
+ * У arrow и windows нет Loading.
  */
 
 export type ButtonSize = "s" | "m" | "l";
@@ -43,6 +50,13 @@ export const BUTTON_STATES_NO_LOADING: ButtonState[] = [
   "focus",
   "disabled",
 ];
+
+/** Button_arrow_S и Button_arrow_L. Сета M в файле нет. */
+export const ARROW_SIZES: ButtonSize[] = ["s", "l"];
+
+export function buttonSizes(family: ButtonFamily): ButtonSize[] {
+  return family === "arrow" ? ARROW_SIZES : ["s", "m", "l"];
+}
 
 /** Button_Primary_M */
 export const BUTTON_M_HEIGHT = 34;

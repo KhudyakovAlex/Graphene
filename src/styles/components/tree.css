@@ -1,0 +1,180 @@
+/* DS_Graphene, 13 Tree: Tree_panel 360px, row height 44px, guides 1px --color-border-muted. */
+.g-tree {
+  box-sizing: border-box;
+  width: 360px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8);
+  background: var(--color-bg-surface);
+  color: var(--color-fg-primary);
+}
+.g-tree__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  margin-bottom: var(--space-8);
+}
+.g-tree__group,
+.g-tree__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+/* 44px: DS_Graphene, 13 Tree / Tree_item & Tree_item_Group_Header. */
+.g-tree__row {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--color-fg-primary);
+  text-align: left;
+}
+.g-tree__row--group[data-disabled] { color: var(--color-fg-disabled); }
+.g-tree__row--leaf {
+  cursor: pointer;
+  outline: none;
+}
+/* Заливка и focus — на Body. Guide остаётся прозрачным. Focus: 2px inside, color/border/focus.
+   DS_Graphene, 13 Tree: Body Hover / Selected / Focus / Active — radius 2. Default — 0. */
+.g-tree__row--leaf:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:active) .g-tree__body,
+.g-tree__row--leaf:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active .g-tree__body,
+.g-tree__row--leaf:focus-visible .g-tree__body,
+.g-tree__row--leaf[data-preview="hover"] .g-tree__body,
+.g-tree__row--leaf[data-state="selected"] .g-tree__body,
+.g-tree__row--leaf[data-preview="focus"] .g-tree__body,
+.g-tree__row--leaf[data-preview="active"] .g-tree__body { border-radius: var(--radius-control); }
+.g-tree__row--leaf:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:active) .g-tree__body,
+.g-tree__row--leaf[data-preview="hover"] .g-tree__body,
+.g-tree__row--leaf[data-state="selected"]:not([data-preview]):hover:not(:active) .g-tree__body { background: var(--color-bg-surface-hover); }
+.g-tree__row--leaf:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active .g-tree__body,
+.g-tree__row--leaf[data-preview="active"] .g-tree__body,
+.g-tree__row--leaf[data-state="selected"]:not([data-preview]):active .g-tree__body { background: var(--color-bg-surface-pressed); }
+.g-tree__row--leaf[data-state="selected"] .g-tree__body { background: var(--color-bg-selected); }
+.g-tree__row--leaf:focus-visible .g-tree__body,
+.g-tree__row--leaf[data-preview="focus"] .g-tree__body {
+  box-shadow: inset 0 0 0 var(--size-focus) var(--color-border-focus);
+}
+.g-tree__guide {
+  position: relative;
+  flex: none;
+  height: 44px;
+}
+.g-tree__guide--group { width: var(--space-32); }
+/* 44px: DS_Graphene, 13 Tree / Tree_guide. Атом листа 44, полка 34. В шкале space нет 44. */
+.g-tree__guide--leaf { width: 44px; }
+.g-tree__guide[data-type="through"]::before,
+.g-tree__guide[data-type="branch"]::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-border-muted);
+}
+.g-tree__guide[data-type="last"]::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  height: 22px;
+  width: 1px;
+  background: var(--color-border-muted);
+}
+.g-tree__guide[data-type="branch"]::after,
+.g-tree__guide[data-type="last"]::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 22px;
+  right: 0;
+  height: 1px;
+  background: var(--color-border-muted);
+}
+/* Полка Branch с x=11: угол уже занят вертикалью. color/border/muted полупрозрачный, общий пиксель складывает альфу. */
+.g-tree__guide[data-type="branch"]::after {
+  left: 11px;
+}
+.g-tree__expander-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-md);
+  height: 44px;
+  flex: none;
+  margin-right: var(--space-8);
+}
+.g-tree__expander {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  padding: 0;
+  border: 1px solid var(--color-border-muted);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-fg-secondary);
+  cursor: pointer;
+  outline: none;
+}
+.g-tree__expander .g-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.g-tree__expander:not(:disabled):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:active),
+.g-tree__expander:not(:disabled)[data-preview="hover"] {
+  background: var(--color-bg-surface-hover);
+  border-color: var(--color-border-subtle);
+  color: var(--color-fg-primary);
+}
+.g-tree__expander:not(:disabled):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active,
+.g-tree__expander:not(:disabled)[data-preview="active"] {
+  background: var(--color-bg-surface-pressed);
+  border-color: var(--color-border-subtle);
+  color: var(--color-fg-primary);
+}
+/* Focus в файле — обводка 2px inside, без заливки. Может стоять вместе с hover и pressed. */
+.g-tree__expander:not(:disabled):focus-visible,
+.g-tree__expander:not(:disabled)[data-preview="focus"] {
+  border-width: var(--size-focus);
+  border-color: var(--color-border-focus);
+  color: var(--color-fg-primary);
+}
+.g-tree__expander:disabled,
+.g-tree__row--group[data-disabled] .g-tree__expander {
+  color: var(--color-fg-disabled);
+  cursor: default;
+}
+.g-tree__stem {
+  position: absolute;
+  left: 10px;
+  bottom: 0;
+  width: 1px;
+  height: var(--space-12);
+  background: var(--color-border-muted);
+}
+.g-tree__body {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.g-tree__row--leaf .g-tree__body {
+  flex: 1;
+  align-self: stretch;
+  padding-left: var(--space-8);
+}
+.g-tree__icon { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; }
+.g-tree__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

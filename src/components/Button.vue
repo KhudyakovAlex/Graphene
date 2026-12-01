@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, warn, watchEffect } from "vue";
 import Icon from "./Icon.vue";
 import type { IconName } from "./icons";
 
@@ -13,18 +13,29 @@ type Family =
   | "arrow"
   | "windows";
 type Size = "s" | "m" | "l";
-type State = "default" | "hover" | "focus" | "disabled" | "pressed" | "loading";
+type State = "disabled" | "loading";
+type Preview = "default" | "hover" | "focus" | "pressed";
 
 const props = withDefaults(
   defineProps<{
     family?: Family;
     size?: Size;
     state?: State;
+    /** Заморозка колонки витрины. Живая кнопка берёт указатель из CSS. */
+    preview?: Preview;
     direction?: "left" | "right" | "up" | "down";
     icon?: IconName;
+    text?: boolean;
   }>(),
-  { family: "primary", size: "m", direction: "left" },
+  { family: "primary", size: "m", direction: "left", text: true },
 );
+
+// DS_Graphene, 01 Button: сеты Button_arrow_S и Button_arrow_L, размера M нет.
+watchEffect(() => {
+  if (props.family === "arrow" && props.size === "m") {
+    warn('[Graphene] Button family="arrow" has sizes "s" and "l" only; "m" is not in DS_Graphene.');
+  }
+});
 
 const loading = computed(
   () =>
@@ -32,24 +43,43 @@ const loading = computed(
     props.family !== "windows" &&
     props.state === "loading",
 );
+// Стрелка и window не имеют Loading: проп не красит data-state и не глушит кнопку.
+const paintedState = computed(() =>
+  props.state === "loading" && !loading.value ? undefined : props.state,
+);
+
+const glyph = computed((): IconName | null => {
+  if (loading.value) return null;
+  if (props.family === "arrow") return `caret-${props.direction}`;
+  if (props.family === "windows") return props.icon ?? (props.size === "s" ? "close" : "close-large");
+  if (props.family === "icon") return props.icon ?? "map";
+  return props.icon ?? null;
+});
+
+const showText = computed(
+  () =>
+    props.family !== "icon" &&
+    props.family !== "arrow" &&
+    props.family !== "windows" &&
+    (props.family !== "secondary" || props.text),
+);
+const textStyle = computed(() => `g-text-button-${props.size}`);
 </script>
 
 <template>
   <button
     class="g-button"
+    :class="textStyle"
     type="button"
     :data-family="family"
     :data-size="size"
-    :data-state="state"
-    :disabled="state === 'disabled'"
+    :data-state="paintedState"
+    :data-preview="preview"
+    :disabled="paintedState === 'disabled' || loading"
     :aria-busy="loading ? 'true' : undefined"
   >
     <Icon v-if="loading" name="spinner" />
-    <Icon v-else-if="family === 'arrow'" :name="`arrow-${direction}`" />
-    <Icon v-else-if="family === 'windows'" name="window" />
-    <Icon v-else-if="family === 'icon' && icon" :name="icon" />
-    <span v-if="family !== 'icon' && family !== 'arrow' && family !== 'windows'">
-      <slot />
-    </span>
+    <Icon v-if="glyph" :name="glyph" />
+    <span v-if="showText" :class="[textStyle, { 'g-button__label': loading }]"><slot /></span>
   </button>
 </template>

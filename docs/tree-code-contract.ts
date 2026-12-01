@@ -1,6 +1,6 @@
 /**
  * Контракт Tree ASUNO / Dominion.
- * Источник: DS_Test, 13 Tree, сентябрь 2026.
+ * Источник: DS_Graphene, 13 Tree, сентябрь 2026.
  *
  * Группа = шапка + слот листьев. Лист отдельно.
  * Expand на Tree_expander. Select на листе. Два уровня.
@@ -27,8 +27,11 @@ export const TREE_GROUP_GAP = 0;
 export const TREE_EXPANDER_SIZE = 20;
 /** Icon/group и Icon/elektro в дереве. Мастера на доске 09 остаются 24. */
 export const TREE_ROW_ICON = 16;
-/** Полка шапки. Полка атома листа — 48. */
+/** Полка шапки на Guide_1 шириной 32. Полка атома листа 44 — 34. */
 export const TREE_HEADER_SHELF = 22;
+/** Tree_guide, атом листа. На шапке и Guide_0 инстанс сужен до 32. */
+export const TREE_GUIDE_ATOM = 44;
+export const TREE_LEAF_SHELF = 34;
 /** Guide_0 листа. Совпадает с центром Tree_expander по x. */
 export const TREE_GUIDE_0_WIDTH = 32;
 

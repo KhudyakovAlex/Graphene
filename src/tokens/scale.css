@@ -1,4 +1,4 @@
-/* Pixso collection core.scale. Mode Value. Numbers are px. */
+﻿/* Pixso collection core.scale. Mode Value. Numbers are px. */
 :root {
   --font-family-sans: "IBM Plex Sans";
   --font-size-body-l: 14px;
@@ -9,11 +9,11 @@
   --font-size-display-l: 32px;
   --font-size-display-m: 20px;
   --font-size-display-s: 16px;
-  --radius-control: 0px;
+  --radius-control: 2px;
   --radius-full: 9999px;
   --radius-none: 0px;
   --size-control-lg: 40px;
-  --size-control-md: 34px;
+  --size-control-md: 32px;
   --size-control-sm: 28px;
   --size-focus: 2px;
   --size-icon-lg: 24px;

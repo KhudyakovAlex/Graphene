@@ -1,0 +1,45 @@
+/* DS_Graphene, 04 Navigation / Horizontal_tabs — height 40 FIXED, переменной нет. pad 8/16, gap 12, черта снизу 2. Заливки нет. Default · Hover · Disabled — radius/none, Focus — radius/control. */
+.g-tab {
+  border-radius: var(--radius-none);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 40px;
+  padding: var(--space-8) var(--space-16);
+  border: 0;
+  background: transparent;
+  color: var(--color-fg-secondary);
+  box-shadow: inset 0 -2px 0 var(--color-border-subtle);
+  outline: none;
+  cursor: pointer;
+}
+.g-tab .g-icon { width: var(--size-icon-md); height: var(--size-icon-md); }
+.g-tab[data-selected="true"] {
+  color: var(--color-fg-primary);
+  box-shadow: inset 0 -2px 0 var(--color-fg-primary);
+}
+.g-tab:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not([data-selected="true"]),
+.g-tab[data-preview="hover"]:not([data-selected="true"]) {
+  color: var(--color-fg-primary);
+  box-shadow: inset 0 -2px 0 var(--color-border-strong);
+}
+.g-tab[data-selected="true"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled),
+.g-tab[data-selected="true"][data-preview="hover"] {
+  color: var(--color-fg-primary);
+  box-shadow: inset 0 -2px 0 var(--color-fg-primary);
+}
+.g-tab:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-tab[data-preview="focus"] {
+  border-radius: var(--radius-control);
+  color: var(--color-fg-primary);
+  box-shadow: none;
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-tab:disabled,
+.g-tab[data-state="disabled"] {
+  color: var(--color-fg-disabled);
+  box-shadow: inset 0 -2px 0 var(--color-border-subtle);
+  pointer-events: none;
+}

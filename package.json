@@ -5,18 +5,37 @@
   "description": "Offline-first Vue 3 design system",
   "license": "UNLICENSED",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KhudyakovAlex/Graphene.git"
+  },
   "files": [
-    "src/styles",
-    "src/tokens",
-    "src/components",
-    "src/index.ts",
-    "src/assets/fonts"
+    "dist",
+    "docs/ai"
   ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./styles.css": "./src/styles/index.css"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./icons/*": "./dist/assets/icons/*"
   },
   "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "check": "npm run typecheck && npm run check:tokens && npm run check:icons && npm run lint && npm run test:run",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:icons": "node scripts/check-icons.mjs",
+    "build:icons": "node scripts/build-icons.mjs",
+    "prepare": "npm run build",
+    "prepack": "npm run build",
     "dev": "npm run dev --workspace @graphene/examples",
     "examples:build": "npm run build --workspace @graphene/examples"
   },
@@ -28,8 +47,19 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "eslint-plugin-vuejs-accessibility": "^2.6.3",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
     "vite": "^8.2.1",
-    "vue": "^3.5.41"
+    "vitest": "^5.1.2",
+    "vitest-axe": "^0.1.0",
+    "vue": "^3.5.41",
+    "vue-tsc": "^3.3.13"
   },
   "workspaces": [
     "examples"

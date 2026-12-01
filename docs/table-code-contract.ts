@@ -1,6 +1,6 @@
 /**
  * Контракт таблиц ASUNO / Dominion.
- * Источник: DS_Test, сентябрь 2026.
+ * Источник: DS_Graphene, сентябрь 2026.
  *
  * Один набор слотов, три сборки. Не сводить журнал и справочник к шкафам.
  * Контент колонку не растягивает. Ширину меняет только контейнер.
@@ -104,11 +104,6 @@ export type TableModel = {
   kind: TableKind;
   columns: TableColumn[];
   rows: TableRow[];
-  /**
-   * Нижний фейд скролла (в макете Rectangle 266 / Fade_bottom).
-   * Не атом. CSS на scroll-порту. false если empty или контент влезает.
-   */
-  fade?: boolean;
 };
 
 /** Высота строки и шапки, px. */
@@ -145,12 +140,6 @@ export const JOURNAL_TONE_ALPHA = {
 
 /** Текст ячеек Row Error / journal tone=danger. Warning и Info остаются fg/primary. */
 export const JOURNAL_ERROR_FG = "color/fg/danger" as const;
-
-/** Высота Fade_bottom, px. В макете Rectangle 266. Не тащить как компонент. */
-export const TABLE_FADE_HEIGHT = 48;
-
-/** Цвет непрозрачного края фейда = Plate, не canvas и не сырой #171717. */
-export const TABLE_FADE_TOKEN = "color/bg/surface" as const;
 
 /**
  * Scroll — спека системного скроллбара, не Vue-компонент.
@@ -201,8 +190,6 @@ export type DataGridChrome = {
   section?: { title: string } | null;
   total?: { label: string; values: string[] } | null;
   empty?: { title: string; supporting: string } | null;
-  /** CSS скролл-порта (Fade_bottom). Не DOM-прямоугольник. */
-  fade?: boolean;
   filter?: boolean;
   view?: boolean;
   search?: boolean;

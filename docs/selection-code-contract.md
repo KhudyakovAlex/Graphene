@@ -1,6 +1,6 @@
 # Selection ASUNO — контракт для кода
 
-Источник: дизайн-система **DS_Test**, доска **03 Selection**, сентябрь 2026.
+Источник: дизайн-система **DS_Graphene**, доска **03 Selection**, сентябрь 2026.
 Шрифт: **IBM Plex Sans**. Сетка: **4 px**. Радиус **0**.
 
 Имена в коде = имена компонентов кита. Атом Selection — **только контроль**.
@@ -20,7 +20,7 @@ Feedback: [`feedback-code-contract.md`](./feedback-code-contract.md).
 - `Indeterminate` **не заводим** на атоме. Это состояние родителя в таблице (часть детей Checked), не ось `Checkbox`.
 - `Toggle_item` — контроль. `Toggle_switch` — кружок 12 px **внутри** item. Один switch на экран не ставить.
 - `Toggle` ≠ `Status`. Команда / настройка объекта ≠ телеметрия шкафа.
-- `Radio-button` 16 и `Radio-button_style` 24 — **один API**, разный размер.
+- `Radio-button_16` и `Radio-button_24` — **один API**, разный размер.
 - Error / warning — на **группе**, не на боксе 20 / овале 16 / 24.
 - `Scroll` — CSS скроллбара, не Vue-атом. См. таблицы §13.
 
@@ -30,9 +30,9 @@ Feedback: [`feedback-code-contract.md`](./feedback-code-contract.md).
 
 | Компонент | Геометрия | Оси | Прод |
 |---|---|---|---|
-| `Checkbox` | 20×20 | `Selected` × `State` | matrix, формы, мультивыбор |
-| `Radio-button` | 16×16 | то же | компактный ряд |
-| `Radio-button_style` | 24×24 | то же | обычный ряд |
+| `Checkbox_20` | 20×20 | `Selected` × `State` | matrix, формы, мультивыбор |
+| `Radio-button_16` | 16×16 | то же | компактный ряд |
+| `Radio-button_24` | 24×24, овал 20, точка 10 | то же | обычный ряд |
 | `Toggle_item` | 28×16 | `Toggled` × `State` | catalog «Состояние», настройка on/off сразу |
 | `Toggle_switch` | 12×12 | `Toggled` × `State` | только слот внутри `Toggle_item` |
 | `Switcher_items` | 67×24 | `Selected` × `State` | секции / чипы. Не radio формы и не toggle |
@@ -58,8 +58,8 @@ Feedback: [`feedback-code-contract.md`](./feedback-code-contract.md).
 | Менять | нет | нет |
 | Клавиатура | в табе, не оперируется | вне таба |
 | Когда | просмотр, чужая блокировка, нет права **менять**, значение нужно прочитать | нет права / не выполнен шаг / опция выключена; значение не для чтения |
-| Поверхность | `color/bg/disabled` | `color/bg/disabled` |
-| Метка / On | читаемая: `color/fg/primary` или свой On-токен | `color/fg/disabled` |
+| Поверхность | `color/bg/disabled` | Checkbox / Radio — без заливки, обводка `color/border/subtle`; Toggle / Switcher — `color/bg/disabled` |
+| Метка / On | Checkbox / Radio — `color/fg/tertiary`; Toggle On — свой On-токен | `color/fg/disabled` |
 | Код | `state: "read-only"` / `readOnly` | `state: "disabled"` / `disabled` |
 
 Field: копировать можно, править нельзя. Selection: клик и Space **не** переключают, значение рисуется как факт.
@@ -77,7 +77,7 @@ Field: копировать можно, править нельзя. Selection: 
 | | Правило |
 |---|---|
 | Клик | дорожка + лейбл группы / ячейки. Не один кружок |
-| On | `color/status/success`. Не бренд, не `color/bg/selected` |
+| On | `color/status/success`. Hover On — `color/status/success_hover`. Не бренд, не `color/bg/selected` |
 | Off | выкл. Не «пустой selected» |
 | Вложенный switch | `Toggle_switch.State` = `Toggle_item.State`. Иначе кружок врёт |
 | Hover / Focus | на item. Оси на switch — чтобы подменить кружок |
@@ -100,8 +100,12 @@ Field: копировать можно, править нельзя. Selection: 
 | Radio | один Checked в группе. Не toggle |
 | Checkbox | независимо. Не подменять Radio |
 | Indeterminate | родитель в таблице / группе, не вариант `Checkbox 20` |
-| Focus | кольцо **2 px** |
-| Checked | `color/bg/selected` |
+| Радиус | Квадрат Checkbox — `radius/control` (2 px) на всех State. Кадр 20×20 без радиуса |
+| Focus | Checkbox: обводка **2 px** inside на квадрате 16. `Radio-button_24`: **2 px** outside на овале 20, кольцо занимает inset 2 px кадра 24. Radio-button_16 checked / Toggle / Switcher: **2 px** outside, зазор **1 px** до компонента |
+| Default / Hover | обводка `color/border/default`. Hover — заливка `color/bg/surface-hover` на квадрате / овале |
+| Disabled | без `node.opacity`. Обводка `color/border/subtle`, метка `color/fg/disabled` |
+| Read-only | колодец `color/bg/disabled`, обводка `color/border/default`, метка `color/fg/tertiary` |
+| Checked | галочка / точка `color/fg/primary`. Заливки `color/bg/selected` на квадрате в файле нет |
 
 `Cell_Checkbox` в matrix — тот же `Checkbox`, паддинг ячейки **8**. См. таблицы §5.
 
@@ -124,7 +128,7 @@ Field: копировать можно, править нельзя. Selection: 
 
 ## 7. CSS
 
-Токены: `--color-bg-selected`, `--color-bg-control-on` (`color/status/success`), `--color-bg-disabled`, `--color-fg-primary`, `--color-fg-disabled`.
+Токены: `--color-fg-primary` (галочка Checkbox / точка Radio), `--color-fg-tertiary` (метка Read-only), `--color-status-success` (Toggle On), `--color-bg-selected` (Switcher Off), `--color-bg-surface-hover` (Hover), `--color-bg-disabled` (Read-only), `--color-border-default` / `--color-border-subtle` / `--color-border-focus`, `--color-fg-disabled`.
 
 ```css
 .selection {
@@ -133,7 +137,7 @@ Field: копировать можно, править нельзя. Selection: 
 
 .selection[data-state="read-only"] {
   background: var(--color-bg-disabled);
-  color: var(--color-fg-primary);
+  color: var(--color-fg-tertiary);
   pointer-events: none;
 }
 
@@ -143,18 +147,8 @@ Field: копировать можно, править нельзя. Selection: 
   pointer-events: none;
 }
 
-.selection[data-state="focus"] {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
-}
-
 .toggle[data-on="true"] {
-  background: var(--color-bg-control-on);
-}
-
-.checkbox[data-selected="true"],
-.radio[data-selected="true"] {
-  background: var(--color-bg-selected);
+  background: var(--color-status-success);
 }
 ```
 

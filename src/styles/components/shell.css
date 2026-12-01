@@ -1,0 +1,262 @@
+/* DS_Graphene, 14 App_shell: Header 36px, Body pad/gap 8px, Plate surface + gap 8, ::selection brand-hover. */
+.g-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-bg-canvas);
+  color: var(--color-fg-primary);
+}
+.g-shell--inline { min-height: 0; height: 100%; }
+.g-shell ::selection {
+  background: var(--color-bg-brand-hover);
+  color: var(--color-fg-on-brand);
+}
+.g-shell__header {
+  box-sizing: border-box;
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-bg-canvas);
+}
+/* 158.67×32: DS_Graphene, 14 App_shell / Header Logo_S. Мастер 119×24, в шапке ×4/3. x=12. */
+.g-shell__logo {
+  flex: none;
+  width: 158.67px;
+  height: var(--space-32);
+  margin-left: var(--space-12);
+  color: var(--color-fg-tertiary);
+}
+.g-logo-s { display: block; }
+.g-shell__controls { display: flex; align-items: center; }
+.g-shell__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: var(--space-8);
+  padding: var(--space-8);
+}
+.g-shell__dock {
+  flex: none;
+  display: flex;
+  align-self: stretch;
+  min-height: 0;
+}
+.g-shell__dock .g-dock { height: 100%; min-height: 0; }
+/* 134: DS_Graphene, App_shell/1280 Menu_main — hug часов + pad 8+8. */
+.g-shell[data-width="1280"] .g-shell__dock .g-dock { width: 134px; }
+.g-shell[data-width="1280"] .g-dock .g-menu-panels,
+.g-shell[data-width="1280"] .g-dock .g-menu-group,
+.g-shell[data-width="1280"] .g-dock .g-nav[data-density="expanded"],
+.g-shell[data-width="1280"] .g-dock .g-divider[data-orientation="horizontal"] { width: 100%; }
+.g-shell[data-width="1280"] .g-dock .g-nav[data-density="expanded"] { min-width: 0; }
+.g-shell[data-width="1280"] .g-dock .g-nav[data-density="expanded"] span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.g-shell__plate {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  background: var(--color-bg-surface);
+}
+.g-shell__slot {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-16);
+  overflow: auto;
+}
+.g-shell__title {
+  margin: 0;
+  padding: 0 0 var(--space-24);
+  color: var(--color-fg-primary);
+}
+
+/* DS_Graphene, 14 App_shell / Header_screen. Высота 36. single — surface, more — canvas. */
+.g-screen-header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 36px;
+  min-width: 0;
+}
+.g-screen-header[data-type="single"] {
+  justify-content: space-between;
+  background: var(--color-bg-surface);
+}
+.g-screen-header[data-type="more"] {
+  justify-content: flex-start;
+  background: var(--color-bg-canvas);
+}
+.g-screen-header__main {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--space-16);
+  color: var(--color-fg-secondary);
+}
+.g-screen-header__more {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  height: 36px;
+  min-width: 0;
+  background: var(--color-bg-surface);
+}
+.g-screen-header__more .g-label-header[data-type="secondary"]:not([data-selected="true"]):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]) {
+  background: var(--color-bg-canvas);
+}
+
+/* DS_Graphene, 14 App_shell / Label_Header. 36px. Справа 52 = Button_windows_M 36 + space-16. */
+.g-label-header {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 36px;
+  padding: 0 calc(36px + var(--space-16)) 0 var(--space-16);
+  background: transparent;
+  color: var(--color-fg-tertiary);
+  outline: none;
+  cursor: pointer;
+}
+.g-label-header .g-text-body-l { white-space: nowrap; }
+.g-label-header__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.g-label-header[data-type="primary"] {
+  background: var(--color-bg-surface);
+  color: var(--color-fg-secondary);
+}
+.g-label-header[data-selected="true"] {
+  background: var(--color-bg-selected);
+  color: var(--color-fg-primary);
+}
+.g-label-header[data-type="secondary"] > .g-label-header__close { display: none; }
+.g-label-header[data-type="secondary"][data-preview="hover"] > .g-label-header__close,
+.g-label-header[data-type="secondary"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover > .g-label-header__close { display: inline-flex; }
+.g-label-header[data-type="primary"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover,
+.g-label-header[data-type="primary"][data-preview="hover"] { color: var(--color-fg-primary); }
+.g-label-header[data-type="secondary"]:not([data-selected="true"]):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover,
+.g-label-header[data-type="secondary"]:not([data-selected="true"])[data-preview="hover"] {
+  background: var(--color-bg-surface);
+  color: var(--color-fg-secondary);
+}
+.g-label-header[data-selected="true"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover,
+.g-label-header[data-selected="true"][data-preview="hover"] {
+  background: var(--color-bg-selected);
+  color: var(--color-fg-primary);
+}
+.g-label-header:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible,
+.g-label-header[data-preview="focus"] {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-label-header[data-state="disabled"] {
+  background: var(--color-bg-disabled);
+  color: var(--color-fg-disabled);
+  pointer-events: none;
+  cursor: default;
+}
+/* DS_Graphene, 04 Navigation / Menu_main — fills пустые. */
+.g-dock {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 202px;
+  padding: var(--space-4) var(--space-8) var(--space-8);
+}
+.g-menu-user {
+  display: flex;
+  flex-direction: column;
+  width: 186px;
+}
+.g-menu-user__label { color: var(--color-fg-tertiary); }
+.g-menu-user__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.g-menu-user__name { color: var(--color-fg-primary); }
+.g-menu-clock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: max-content;
+  padding-bottom: var(--space-4);
+}
+.g-menu-clock__time { display: flex; align-items: center; }
+.g-menu-clock__time .g-text-display-l { color: var(--color-fg-primary); }
+.g-menu-clock__seconds {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: flex-end;
+  /* 25×32: DS_Graphene, 04 Navigation / Menu_clock — seconds FIXED; в шкале size нет 25. */
+  width: 25px;
+  height: 32px;
+  color: var(--color-fg-secondary);
+}
+.g-menu-clock__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.g-menu-clock__date { color: var(--color-fg-secondary); }
+.g-menu-clock__zone { color: var(--color-fg-tertiary); }
+.g-dock .g-menu-user { width: 100%; }
+.g-menu-layouts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 186px;
+}
+.g-menu-layouts__title { color: var(--color-fg-tertiary); }
+.g-menu-layouts__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}
+.g-menu-layouts__items .g-button { width: 100%; }
+.g-dock .g-menu-layouts { width: 100%; }
+.g-dock__spacer { flex: 1; min-height: 1px; }
+/* DS_Graphene, 04 Navigation / Menu_version — gap 16, pad-bottom 16, counter CENTER. Meta gap 0. */
+.g-menu-version {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  width: 186px;
+  padding-bottom: var(--space-16);
+}
+.g-menu-version__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+  color: var(--color-fg-tertiary);
+}
+/* 18.5px: DS_Graphene, 04 Navigation / Menu_version Product·Build — textAutoResize NONE. В шкале size нет 18.5. */
+.g-menu-version__meta .g-text-body-m { height: 18.5px; }
+.g-menu-version__mark {
+  display: block;
+  flex: none;
+  color: var(--color-fg-secondary);
+}
+.g-menu-version .g-divider[data-orientation="horizontal"] { width: 100%; margin: 0; }
+.g-dock .g-menu-version { width: 100%; }
+.g-dock .g-divider[data-orientation="horizontal"] { width: 186px; }

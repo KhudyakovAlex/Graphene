@@ -1,6 +1,6 @@
 /**
  * Контракт Feedback ASUNO / Dominion.
- * Источник: DS_Test, 05 Feedback, сентябрь 2026.
+ * Источник: DS_Graphene, 05 Feedback, сентябрь 2026.
  *
  * Сначала вид, потом tone.
  * Notification = overlay после действия.

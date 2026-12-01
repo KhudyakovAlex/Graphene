@@ -1,6 +1,6 @@
 # Divider ASUNO — контракт для кода
 
-Источник: дизайн-система **DS_Test**, доска **11 Divider**, сентябрь 2026.
+Источник: дизайн-система **DS_Graphene**, доска **11 Divider**, сентябрь 2026.
 Шрифт: **IBM Plex Sans**. Сетка: **4 px**. Радиус **0**.
 
 Типы: [`divider-code-contract.ts`](./divider-code-contract.ts).

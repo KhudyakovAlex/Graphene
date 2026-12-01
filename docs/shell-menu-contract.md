@@ -1,6 +1,6 @@
 # Оболочка и меню ASUNO — контракт для кода
 
-Источник: дизайн-система **DS_Test**, сентябрь 2026.
+Источник: дизайн-система **DS_Graphene**, сентябрь 2026.
 Шрифт: **IBM Plex Sans**. Сетка: **4 px**. Радиус **0**.
 
 Имена в коде = имена компонентов кита. Канон токенов: `--color-*` / `--space-*` / `--size-*`.
@@ -21,9 +21,9 @@ Feedback (toast / Banner / Confirm): [`feedback-code-contract.md`](./feedback-co
 - Док — всегда `Menu_main`. Default 202. Минимум = дата + время + pad. На 1280 сразу минимум. `Dock_rail` нет.
 - Пункт навигации ≠ строка дерева. `Menu_nav_item` не склеивать с `Tree_item`. Доска меню — **04 Navigation**. Дерево — **13 Tree**. Оболочка — **14 App_shell**. Вход — **15 Login**.
 - `Menu_group` держит **3** слота. Четвёртый пункт — второй инстанс группы, `heading: false`.
-- Read-only на пункте меню **не заводим**. Нет права зайти — `Disabled`. Текущий экран — `Selected` + `aria-current="page"`.
+- Read-only на пункте меню **не заводим**. Нет права зайти — `Disabled`. Клик открывает окно и не держит пункт выбранным: State=`Pressed`, пока зажат.
 - `Light-on` только на карте. В меню, дереве и таблице — нет.
-- User flow и IA продукта — страница **UX** в DS_Test. Prod — собранные сцены. Archive — канон смыслов.
+- User flow и IA продукта — страница **UX** в DS_Graphene. Prod — собранные сцены. Archive — канон смыслов.
 
 ---
 
@@ -75,8 +75,8 @@ Plate = `width − 8 − dock − 8 − 8`. Не фиксировать 1694 / 1
 | `table_journal` | `Table_journal` | журнал |
 | `table_catalog` | `Table_catalog` | расписание, справочник |
 | `data_grid` | `Data_grid` | хром вокруг таблицы, не 4-й kind |
-| `map_view` | `Map_view` | карта. GIS-снимок не в слоте |
-| `shuno_panel` | `SHUNO_panel` | карточка шкафа |
+| `map_view` | экран **Domain**, не атом кита. Пин — `Marker` · 08 | карта. GIS-снимок не в слоте |
+| `shuno_panel` | экран **Domain**, не атом кита | карточка шкафа. Лампы ≠ `Status` |
 | `tree_panel` | `Tree_panel` | дерево устройств |
 
 Default в макете — `Data_grid` (`513:12441`). В коде ставить явный `content`.
@@ -126,7 +126,7 @@ Type=`more` — действия справа (как шкафы). Type=`single`
 4. `Menu_panels` — растёт, клип / скролл
 5. `Divider` Horizontal
 6. `Menu_layouts` — `Title#520:5`, `Current#520:6`, `Extra#520:7`
-7. `Menu_version` — **внизу экрана дока**, `Product#530:1`, `Build#530:2`
+7. `Menu_version` — **внизу экрана дока**, `Product#530:1`, `Build#530:2`, под ними знак AWADA (`Logo`, группа, не слот)
 
 Pad: 4 / 8 / 8 / 8. Gap **8**.
 
@@ -211,17 +211,17 @@ Density × State. Default: Density=`Expanded`, State=`Default` — **не мен
 | `Expanded` | ширина колонки × 28 | `Label#516:7` |
 | `Collapsed` | **34×34** | слот Label есть, на экране скрыт |
 
-State: `Default` · `Hover` · `Selected` · `Disabled`.
+State в файле: `Default` · `Hover` · `Focus` · `Pressed` · `Disabled`. Клик открывает окно, пункт не остаётся текущим: `Pressed` виден, пока зажат.
 
-Focus в ките не отдельная ось: кольцо **2 px** `color/border/focus` поверх текущего State (`:focus-visible`). Selected+Focus = заливка selected + кольцо. Не подменять Selected на Focus.
+Focus — кольцо **2 px** снаружи, зазор **1 px**, `color/border/focus`. Заливку не меняет: под рамкой `color/bg/surface-muted`, внутренней обводки нет. Может стоять с default / hover / pressed. На disabled рамки нет.
 
 | | Токен |
 |---|---|
-| Обводка Default/Hover/Selected | `color/border/muted` **0.5** |
-| Focus | `color/border/focus` **2 px** |
+| Обводка Default/Hover/Pressed | `color/border/muted` **0.5** |
+| Focus | `color/border/focus` **2 px**, `_bg` `color/bg/surface-muted`, без внутренней обводки |
 | Disabled | без обводки, `color/fg/disabled`, opacity компонента **1** |
 | Hover заливка | `color/bg/surface-hover` |
-| Selected заливка | `color/bg/selected` — **не** `surface-hover` |
+| Pressed заливка | `color/bg/surface-pressed`. Не `selected` и не `surface-hover` |
 | Иконка | `Icon#516:16`, default `Icon/map` |
 
 `Dock_rail` не использовать. 1280 = тот же `Menu_main`. Compact **56** в старом тексте доски — ошибка.
@@ -235,9 +235,12 @@ Focus в ките не отдельная ось: кольцо **2 px** `color/b
 | Компонент | Оси | Прод |
 |---|---|---|
 | `Horizontal_tabs` | `Selected` × `State` (Default · Hover · Focus · Disabled) | вкладки страницы. Selected — черта `color/fg/primary`, не бренд |
-| `Menu_list_item_L` 280×34 | `State` Default · Hover · Focus · Disabled · Active. BOOLEAN `button_icon_L` | пункт **меню/поповера**, не `Menu_nav_item` |
+| `Menu_list_item_L` 280×32 | `State` Default · Hover · Focus · Disabled · Active. BOOLEAN `button_icon_L` | пункт **меню/поповера**, не `Menu_nav_item` |
 | `Menu_list_item_M` 155×24 | тот же `State`. BOOLEAN `button_icon_L` | то же |
 | `Menu_list_item_S` 155×24 | тот же `State`. Плюс `Icon_left`, `icon_right` и их видимость | `Column_settings`, плотные меню |
+| `Select_menu_L` 280×148 | сборка из `Menu_list_item_L` | список. Ширина — поле `Select`, 280. Обводка 1 px `color/border/subtle` снаружи коробки |
+| `Select_menu_M` 280×116 | сборка из `Menu_list_item_M` | то же. Ширина — поле `Select`, 280. Обводка снаружи |
+| `Select_menu_S` 179×116 | сборка из `Menu_list_item_S` | то же. Ширина — поле `Select_S`, 179. Обводка снаружи |
 | `Link_L` · `Link_M` · `Link_S` | Default · Hover · Pressed · Focus · Disabled | ссылка в контенте. Не `Button_Text` |
 | `Header_screen` | Type `single` \| `more` | §3. 1694, не `size/control` |
 | `Menu_toggle` | View `List` \| `Grid` | вид пунктов в `Menu_panels`, не ширина дока |
@@ -272,10 +275,10 @@ Domain: [`domain-code-contract.md`](./domain-code-contract.md).
 
 ## 9. Карта и ШУНО
 
-`Map_view` — `surface` + `Marker` (info / danger / warning). Макет — **08 Domain**. Снимок GIS остаётся в продукте / Archive, не Vue-атом.
+`Map_view` — поверхность **Domain** + `Marker` (info / danger / warning) со страницы **08**. Снимок GIS остаётся в продукте, не Vue-атом. Контракт пина: [`marker-code-contract.md`](./marker-code-contract.md).
 
-`SHUNO_panel`: индикаторы (дверь On = warning, пожар = danger, связь = success) + `Label_S` Hand/Astro (режим, **не** Status) + `Status` + `Property_list`.
-Контактор — схемный узел на 08, не кнопка и не весь слот.
+`SHUNO_panel` — экран **Domain**, не компонент пакета. Лампы (дверь On = warning, пожар = danger, связь = success) + `Label_S` Hand/Astro (режим, **не** Status) + `Status` + `Property_list`.
+Контактор — схемный узел на Domain, не кнопка и не весь слот.
 
 ---
 
@@ -288,7 +291,7 @@ Domain: [`domain-code-contract.md`](./domain-code-contract.md).
 |---|---|
 | Dialog / Confirm / Form | да, на сцене, не внутри панели |
 | Confirm_Danger | да; закрытие только кнопками |
-| Column_settings | да, кроме подсвеченной `th` |
+| Column_settings | нет |
 | Popover / Tooltip / DatePicker-панель | нет |
 
 ---
@@ -337,4 +340,4 @@ Domain: [`domain-code-contract.md`](./domain-code-contract.md).
 - Не менять VARIANT `defaultValue` у живых сетов.
 - Не гнаться за продом `#f5aa3d` и плотностью 28/36 — DS ведёт.
 - Не Alert «на всякий случай». Не Pagination без экрана.
-- Не тащить `Scroll` и `Fade_bottom` как Vue-атомы.
+- Не тащить `Scroll` как Vue-атом. Не рисовать `Fade_bottom` / градиент внизу таблицы.

@@ -1,0 +1,214 @@
+.g-icon {
+  width: 1em;
+  height: 1em;
+  display: block;
+  flex: none;
+}
+
+.g-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  background: transparent;
+  color: var(--color-fg-primary);
+  outline: none;
+}
+
+.g-button[data-size="s"] { height: var(--size-button-sm); padding: var(--space-4) var(--space-8); }
+.g-button[data-size="m"] { height: var(--size-control-md); padding: var(--space-8) var(--space-16); }
+/* 86px: DS_Graphene, 01 Button, Button_Primary и Button_Danger, размеры L и M — min width. S = 64. Secondary, Text и ghost без минимума. */
+.g-button[data-family="primary"][data-size="l"],
+.g-button[data-family="primary"][data-size="m"],
+.g-button[data-family="danger"][data-size="l"],
+.g-button[data-family="danger"][data-size="m"] { min-width: 86px; }
+.g-button[data-family="primary"][data-size="s"],
+.g-button[data-family="danger"][data-size="s"] { min-width: var(--space-64); }
+/* 10px: DS_Graphene, 01 Button, Button_Primary_L — вертикальный отступ 10 при высоте 40; в шкале space нет 10. */
+.g-button[data-size="l"] { height: var(--size-control-lg); padding: 10px var(--space-16); }
+.g-button .g-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+/* 12px: DS_Graphene, 01 Button, иконка в *_S — 12; в шкале size/icon нет 12. */
+.g-button[data-size="s"] .g-icon { width: 12px; height: 12px; }
+.g-button[data-size="l"] .g-icon { width: var(--size-icon-md); height: var(--size-icon-md); }
+
+.g-button[data-family="primary"] { background: var(--color-bg-brand); color: var(--color-fg-on-brand); }
+.g-button[data-family="primary"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not(:active),
+.g-button[data-family="primary"][data-preview="hover"] { background: var(--color-bg-brand-hover); }
+.g-button[data-family="primary"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active:not(:disabled),
+.g-button[data-family="primary"][data-preview="pressed"] { background: var(--color-bg-brand-pressed); }
+
+.g-button[data-family="danger"] { background: var(--color-bg-danger); color: var(--color-fg-on-danger); }
+.g-button[data-family="danger"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not(:active),
+.g-button[data-family="danger"][data-preview="hover"] { background: var(--color-bg-danger-hover); }
+.g-button[data-family="danger"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active:not(:disabled),
+.g-button[data-family="danger"][data-preview="pressed"] { background: var(--color-bg-danger-pressed); }
+
+.g-button[data-family="danger-ghost"] { color: var(--color-fg-danger); }
+.g-button[data-family="danger-ghost"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not(:active),
+.g-button[data-family="danger-ghost"][data-preview="hover"] { background: var(--color-bg-danger-subtle); }
+.g-button[data-family="danger-ghost"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active:not(:disabled),
+.g-button[data-family="danger-ghost"][data-preview="pressed"] {
+  background: var(--color-bg-danger-pressed);
+  color: var(--color-fg-on-danger);
+}
+
+.g-button[data-family="secondary"] {
+  background: var(--color-bg-surface-muted);
+  color: var(--color-fg-secondary);
+  box-shadow: inset 0 0 0 0.5px var(--color-border-muted);
+}
+/* DS_Graphene Button_Secondary_*: глиф fg/primary уже в Default, подпись догоняет его в Hover / Pressed / Focus. */
+.g-button[data-family="secondary"] .g-icon { color: var(--color-fg-primary); }
+.g-button[data-family="secondary"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not(:active),
+.g-button[data-family="secondary"][data-preview="hover"] {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-fg-primary);
+}
+.g-button[data-family="secondary"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active:not(:disabled),
+.g-button[data-family="secondary"][data-preview="pressed"] {
+  background: var(--color-bg-surface-pressed);
+  color: var(--color-fg-primary);
+}
+
+.g-button[data-family="text"] { color: var(--color-fg-secondary); }
+.g-button[data-family="text"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not(:active),
+.g-button[data-family="text"][data-preview="hover"] { color: var(--color-fg-primary); }
+.g-button[data-family="text"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active:not(:disabled),
+.g-button[data-family="text"][data-preview="pressed"] {
+  background: var(--color-bg-surface-pressed);
+  color: var(--color-fg-primary);
+}
+/* DS_Graphene Button_Text_*: в Focus подпись fg/primary, заливки нет. */
+.g-button[data-family="text"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-button[data-family="text"][data-preview="focus"] { color: var(--color-fg-primary); }
+
+/* Иконочные сеты. Числа без переменной (3, 6, 10, 20, 28, 36, 56) сняты с DS_Graphene, 01 Button — docs/button-code-contract.md, §3 Геометрия. */
+.g-button[data-family="icon"] { color: var(--color-fg-secondary); }
+.g-button[data-family="icon"][data-size="s"] { width: var(--size-icon-sm); height: var(--size-icon-sm); padding: 3px; }
+.g-button[data-family="icon"][data-size="s"] .g-icon { width: 10px; height: 10px; }
+.g-button[data-family="icon"][data-size="m"] { width: var(--size-icon-lg); height: var(--size-icon-lg); padding: var(--space-4); }
+/* 12px: DS_Graphene, 01 Button, Button_icon_M — глиф 12; в шкале size/icon нет 12. */
+.g-button[data-family="icon"][data-size="m"] .g-icon { width: 12px; height: 12px; }
+.g-button[data-family="icon"][data-size="l"] { width: 28px; height: 28px; padding: 6px; }
+.g-button[data-family="icon"][data-size="l"] .g-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.g-button[data-family="windows"],
+.g-button[data-family="arrow"] { color: var(--color-fg-tertiary); }
+.g-button[data-family="windows"][data-size="s"] { width: 28px; height: 28px; padding: 6px; }
+.g-button[data-family="windows"][data-size="s"] .g-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.g-button[data-family="windows"][data-size="m"] { width: 36px; height: 36px; padding: var(--space-8); }
+.g-button[data-family="windows"][data-size="m"] .g-icon { width: var(--size-icon-md); height: var(--size-icon-md); }
+.g-button[data-family="windows"][data-size="l"] { width: 56px; height: 56px; padding: var(--space-16); }
+.g-button[data-family="windows"][data-size="l"] .g-icon { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.g-button[data-family="arrow"][data-size="s"] { width: 20px; height: 20px; padding: var(--space-2); }
+.g-button[data-family="arrow"][data-size="s"] .g-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+/* 32px: DS_Graphene, 01 Button, Button_arrow_L — 32×32; в шкале size/control нет 32. Сетов arrow только S и L. */
+.g-button[data-family="arrow"][data-size="l"] { width: 32px; height: 32px; padding: var(--space-4); }
+.g-button[data-family="arrow"][data-size="l"] .g-icon { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.g-button[data-family="icon"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not(:active),
+.g-button[data-family="windows"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not(:active),
+.g-button[data-family="arrow"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not(:active),
+.g-button[data-family="icon"][data-preview="hover"],
+.g-button[data-family="windows"][data-preview="hover"],
+.g-button[data-family="arrow"][data-preview="hover"] { background: var(--color-bg-surface-hover); }
+.g-button[data-family="icon"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not(:active),
+.g-button[data-family="icon"][data-preview="hover"],
+.g-button[data-family="icon"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-button[data-family="icon"][data-preview="focus"],
+.g-button[data-family="icon"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active:not(:disabled),
+.g-button[data-family="icon"][data-preview="pressed"],
+.g-button[data-family="windows"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not(:active),
+.g-button[data-family="windows"][data-preview="hover"],
+.g-button[data-family="windows"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-button[data-family="windows"][data-preview="focus"],
+.g-button[data-family="windows"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active:not(:disabled),
+.g-button[data-family="windows"][data-preview="pressed"],
+.g-button[data-family="arrow"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not(:active),
+.g-button[data-family="arrow"][data-preview="hover"] { color: var(--color-fg-primary); }
+.g-button[data-family="icon"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-button[data-family="icon"][data-preview="focus"],
+.g-button[data-family="windows"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-button[data-family="windows"][data-preview="focus"] { background: var(--color-bg-surface-hover); }
+.g-button[data-family="icon"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active:not(:disabled),
+.g-button[data-family="windows"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active:not(:disabled),
+.g-button[data-family="icon"][data-preview="pressed"],
+.g-button[data-family="windows"][data-preview="pressed"] { background: var(--color-bg-surface-pressed); }
+.g-button[data-family="arrow"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active:not(:disabled),
+.g-button[data-family="arrow"][data-preview="pressed"] {
+  background: var(--color-bg-selected);
+  color: var(--color-fg-tertiary);
+}
+
+.g-button:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-button[data-preview="focus"] {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-button[data-family="secondary"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-button[data-family="secondary"][data-preview="focus"] {
+  box-shadow: none;
+  color: var(--color-fg-primary);
+}
+.g-button[data-state="loading"] {
+  position: relative;
+  pointer-events: none;
+}
+.g-button[data-state="loading"] > .g-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.g-button[data-state="loading"][data-size="l"]:not([data-family="icon"]) .g-icon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+.g-button[data-state="loading"] .g-button__label { visibility: hidden; }
+/* DS_Graphene: спиннер fg/primary у незалитых семейств (Text, Danger_ghost, icon); у Primary и Danger — цвет подписи. */
+.g-button[data-family="text"][data-state="loading"] > .g-icon,
+.g-button[data-family="danger-ghost"][data-state="loading"] > .g-icon,
+.g-button[data-family="icon"][data-state="loading"] > .g-icon { color: var(--color-fg-primary); }
+/* Indeterminate: вращение + смена короткой/длинной дуги (Spectrum S2 / Material).
+   pathLength=100 на глифе — доли мастера, не пиксели. Циклы разной длины, чтобы не сходились. */
+.g-icon--spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: g-spin 0.8s linear infinite;
+}
+.g-icon--spin path {
+  stroke-dasharray: 32 100;
+  animation: g-spin-dash 1.4s ease-in-out infinite;
+}
+@keyframes g-spin { to { transform: rotate(360deg); } }
+@keyframes g-spin-dash {
+  0%, 100% { stroke-dasharray: 32 100; }
+  50% { stroke-dasharray: 80 100; }
+}
+/* Единственная анимация кита. В reduced-motion дуга стоит целиком: загрузка видна, вращения нет.
+   path без класса g-, поэтому его гасит это правило, а не общий блок в конце файла. */
+@media (prefers-reduced-motion: reduce) {
+  .g-icon--spin,
+  .g-icon--spin path { animation: none; }
+  .g-icon--spin path { stroke-dasharray: none; }
+}
+.g-button[data-state="disabled"] {
+  background: var(--color-bg-disabled);
+  color: var(--color-fg-disabled);
+  box-shadow: none;
+  pointer-events: none;
+}
+.g-button[data-family="text"][data-state="disabled"],
+.g-button[data-family="danger-ghost"][data-state="disabled"],
+.g-button[data-family="icon"][data-state="disabled"],
+.g-button[data-family="arrow"][data-state="disabled"],
+.g-button[data-family="windows"][data-state="disabled"] {
+  background: transparent;
+}
+.g-button[data-family="secondary"][data-state="disabled"] {
+  background: transparent;
+  color: var(--color-fg-disabled);
+  box-shadow: inset 0 0 0 0.5px var(--color-border-subtle);
+}
+.g-button[data-family="secondary"][data-state="disabled"] .g-icon { color: var(--color-fg-disabled); }

@@ -1,23 +1,47 @@
 <script setup lang="ts">
-import { iconPaths, iconViewBox, type IconName } from "./icons";
+import { computed } from "vue";
+import { resolveIcon, type IconName, type IconPath } from "./icons";
 
-defineProps<{ name: IconName }>();
+const props = defineProps<{ name: IconName }>();
+const glyph = computed(() => resolveIcon(props.name));
+
+function pathD(path: IconPath) {
+  return typeof path === "string" ? path : path.d;
+}
+
+const d = computed(() => glyph.value.paths.map(pathD).join(" "));
 </script>
 
 <template>
   <svg
     class="g-icon"
-    :viewBox="iconViewBox[name] ?? '0 0 24 24'"
+    :class="{ 'g-icon--spin': name === 'spinner', 'g-icon--color': glyph.layers }"
+    :viewBox="`0 0 ${glyph.w} ${glyph.h}`"
     aria-hidden="true"
   >
-    <path
-      v-if="name === 'spinner'"
-      d="M8 3C8.66304 3 9.30085 3.12687 9.91342 3.3806C10.526 3.63434 11.0667 3.99563 11.5355 4.46447C12.0044 4.93331 12.3657 5.47401 12.6194 6.08658C12.8731 6.69915 13 7.33696 13 8C13 8.66304 12.8731 9.30085 12.6194 9.91342C12.3657 10.526 12.0044 11.0667 11.5355 11.5355C11.0667 12.0044 10.526 12.3657 9.91342 12.6194C9.30085 12.8731 8.66304 13 8 13C7.33696 13 6.69915 12.8731 6.08658 12.6194C5.47401 12.3657 4.93331 12.0044 4.46447 11.5355C3.99562 11.0667 3.63434 10.526 3.3806 9.91342C3.12687 9.30085 3 8.66304 3 8"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-    />
-    <path v-else :d="iconPaths[name]" fill="currentColor" />
+    <template v-if="glyph.layers">
+      <template v-for="(layer, index) in glyph.layers" :key="index">
+        <rect
+          v-if="layer.kind === 'rect'"
+          :x="layer.x"
+          :y="layer.y"
+          :width="layer.w"
+          :height="layer.h"
+          :style="{ fill: `var(${layer.fill})` }"
+        />
+        <path v-else :d="layer.d" fill-rule="evenodd" :style="{ fill: `var(${layer.fill})` }" />
+      </template>
+    </template>
+    <g v-else :transform="`translate(${glyph.ox} ${glyph.oy})`">
+      <path
+        :d="d"
+        :pathLength="name === 'spinner' ? 100 : undefined"
+        :fill="glyph.paint === 'stroke' ? 'none' : 'currentColor'"
+        :fill-rule="glyph.paint === 'stroke' ? undefined : 'evenodd'"
+        :stroke="glyph.paint === 'stroke' ? 'currentColor' : undefined"
+        :stroke-width="glyph.strokeWidth"
+        :stroke-linecap="glyph.strokeLinecap"
+      />
+    </g>
   </svg>
 </template>

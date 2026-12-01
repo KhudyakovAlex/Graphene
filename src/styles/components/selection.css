@@ -1,0 +1,325 @@
+/* DS_Graphene, 03 Selection. Атом = контроль. hover/focus только без data-preview. */
+.g-check,
+.g-radio,
+.g-toggle,
+.g-switcher {
+  box-sizing: border-box;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  outline: none;
+  background: transparent;
+}
+
+/* Checkbox_20: 20×20, pad 1, квадрат 16, radius/control. Галочка color/fg/primary. */
+.g-check {
+  width: 20px;
+  height: 20px;
+  padding: 1px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--color-fg-primary);
+}
+.g-check__box {
+  border-radius: var(--radius-control);
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+/* 12px: DS_Graphene, 03 Selection, Checkbox — Icon/Check 12; в шкале size/icon нет 12. */
+.g-check .g-icon { width: 12px; height: 12px; }
+.g-check:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not([aria-readonly="true"]) .g-check__box,
+.g-check[data-preview="hover"] .g-check__box {
+  background: var(--color-bg-surface-hover);
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+.g-check:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled) .g-check__box,
+.g-check[data-preview="focus"] .g-check__box {
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--size-focus) var(--color-border-focus);
+}
+.g-check:disabled,
+.g-check[data-state="disabled"] {
+  color: var(--color-fg-disabled);
+  pointer-events: none;
+  cursor: default;
+}
+.g-check:disabled .g-check__box,
+.g-check[data-state="disabled"] .g-check__box {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+.g-check[data-state="read-only"] {
+  color: var(--color-fg-tertiary);
+  pointer-events: none;
+  cursor: default;
+}
+.g-check[data-state="read-only"] .g-check__box {
+  background: var(--color-bg-disabled);
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+
+.g-radio {
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+.g-radio[data-size="16"] {
+  width: 16px;
+  height: 16px;
+  padding: 1px;
+}
+.g-radio[data-size="16"]::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 14px;
+  height: 14px;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+.g-radio__dot {
+  grid-area: 1 / 1;
+  z-index: 1;
+  border-radius: inherit;
+  background: var(--color-fg-primary);
+}
+.g-radio[data-size="16"] .g-radio__dot { width: 6px; height: 6px; }
+.g-radio[data-size="16"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not([aria-readonly="true"])::before,
+.g-radio[data-size="16"][data-preview="hover"]::before {
+  background: var(--color-bg-surface-hover);
+}
+.g-radio[data-size="16"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled)::before,
+.g-radio[data-size="16"][data-preview="focus"]::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-border-focus);
+}
+.g-radio[data-size="16"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled)[data-selected="true"],
+.g-radio[data-size="16"][data-preview="focus"][data-selected="true"] {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-radio[data-size="16"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled)[data-selected="true"]::before,
+.g-radio[data-size="16"][data-preview="focus"][data-selected="true"]::before {
+  box-shadow: none;
+}
+.g-radio[data-size="16"]:disabled::before,
+.g-radio[data-size="16"][data-state="disabled"]::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+.g-radio:disabled .g-radio__dot,
+.g-radio[data-state="disabled"] .g-radio__dot { background: var(--color-fg-disabled); }
+.g-radio[data-size="16"][data-state="read-only"]::before {
+  background: var(--color-bg-disabled);
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+
+/* 20 / 10: DS_Graphene, 03 Selection, Radio-button_24 — овал 20, точка 10 в кадре 24. */
+.g-radio[data-size="24"] {
+  width: 24px;
+  height: 24px;
+  padding: var(--space-2);
+}
+.g-radio[data-size="24"]::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+.g-radio[data-size="24"] .g-radio__dot { width: 10px; height: 10px; }
+.g-radio[data-size="24"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not([aria-readonly="true"])::before,
+.g-radio[data-size="24"][data-preview="hover"]::before {
+  background: var(--color-bg-surface-hover);
+}
+/* Focus: 2 px outside на овале 20, DS_Graphene Radio-button_24 — Unchecked и Checked. */
+.g-radio[data-size="24"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled)::before,
+.g-radio[data-size="24"][data-preview="focus"]::before {
+  background: transparent;
+  box-shadow: 0 0 0 var(--size-focus) var(--color-border-focus);
+}
+.g-radio[data-size="24"]:disabled::before,
+.g-radio[data-size="24"][data-state="disabled"]::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+.g-radio[data-size="24"][data-state="read-only"]::before {
+  background: var(--color-bg-disabled);
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+.g-radio[data-state="read-only"] .g-radio__dot { background: var(--color-fg-tertiary); }
+.g-radio:disabled,
+.g-radio[data-state="disabled"],
+.g-radio[data-state="read-only"] {
+  pointer-events: none;
+  cursor: default;
+}
+
+.g-toggle {
+  width: 28px;
+  height: 16px;
+  padding: var(--space-2);
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+  display: flex;
+  align-items: center;
+}
+.g-toggle[data-on="true"] {
+  justify-content: flex-end;
+  background: var(--color-status-success);
+  box-shadow: none;
+}
+.g-toggle__knob {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-fg-secondary);
+  color: var(--color-fg-inverse);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.g-toggle[data-on="true"] .g-toggle__knob {
+  background: var(--color-bg-surface);
+  color: var(--color-fg-secondary);
+}
+/* 12 / 8: DS_Graphene, 03 Selection, Toggle_switch — Icon/close 12, Icon/Check 8. */
+.g-toggle:not([data-on="true"]) .g-icon { width: 12px; height: 12px; }
+.g-toggle[data-on="true"] .g-icon { width: 8px; height: 8px; }
+.g-toggle:not([data-on="true"]):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not([aria-readonly="true"]),
+.g-toggle:not([data-on="true"])[data-preview="hover"] { background: var(--color-bg-surface-hover); }
+.g-toggle:not([data-on="true"]):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not([aria-readonly="true"]) .g-toggle__knob,
+.g-toggle:not([data-on="true"])[data-preview="hover"] .g-toggle__knob,
+.g-toggle:not([data-on="true"]):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled) .g-toggle__knob,
+.g-toggle:not([data-on="true"])[data-preview="focus"] .g-toggle__knob {
+  background: var(--color-fg-primary);
+}
+.g-toggle[data-on="true"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not([aria-readonly="true"]),
+.g-toggle[data-on="true"][data-preview="hover"] {
+  background: var(--color-status-success-hover);
+  box-shadow: none;
+}
+.g-toggle[data-on="true"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not([aria-readonly="true"]) .g-toggle__knob,
+.g-toggle[data-on="true"][data-preview="hover"] .g-toggle__knob,
+.g-toggle[data-on="true"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled) .g-toggle__knob,
+.g-toggle[data-on="true"][data-preview="focus"] .g-toggle__knob {
+  color: var(--color-fg-primary);
+}
+.g-toggle:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-toggle[data-preview="focus"] {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+.g-toggle:not([data-on="true"]):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-toggle:not([data-on="true"])[data-preview="focus"] { background: transparent; }
+.g-toggle[data-on="true"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-toggle[data-on="true"][data-preview="focus"] { background: var(--color-status-success); }
+.g-toggle:disabled,
+.g-toggle[data-state="disabled"] {
+  pointer-events: none;
+  cursor: default;
+  background: var(--color-bg-disabled);
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+.g-toggle:disabled[data-on="true"],
+.g-toggle[data-state="disabled"][data-on="true"] { background: var(--color-bg-success-subtle); }
+.g-toggle:disabled:not([data-on="true"]) .g-toggle__knob,
+.g-toggle[data-state="disabled"]:not([data-on="true"]) .g-toggle__knob {
+  background: transparent;
+  color: var(--color-fg-disabled);
+  opacity: 0.45;
+}
+.g-toggle:disabled[data-on="true"] .g-toggle__knob,
+.g-toggle[data-state="disabled"][data-on="true"] .g-toggle__knob {
+  background: transparent;
+  color: var(--color-fg-disabled);
+}
+.g-toggle[data-state="read-only"] {
+  pointer-events: none;
+  cursor: default;
+  background: var(--color-bg-disabled);
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+.g-toggle[data-state="read-only"] .g-toggle__knob {
+  background: transparent;
+  color: var(--color-fg-tertiary);
+}
+.g-toggle[data-state="read-only"][data-on="true"] {
+  box-shadow: inset 0 0 0 1px var(--color-status-success);
+}
+.g-toggle[data-state="read-only"][data-on="true"] .g-toggle__knob {
+  color: var(--color-fg-success);
+}
+
+.g-switcher {
+  border-radius: var(--radius-control);
+  height: var(--size-button-sm);
+  /* 5px: DS_Graphene, 03 Selection, Switcher_items — вертикальный pad 5; в шкале space нет 5. */
+  padding: 5px var(--space-12);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  background: var(--color-bg-selected);
+  color: var(--color-fg-secondary);
+}
+.g-switcher .g-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.g-switcher[data-selected="true"] {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-fg-primary);
+  box-shadow: inset 0 0 0 0.5px var(--color-border-strong);
+}
+.g-switcher:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled),
+.g-switcher[data-preview="hover"] {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-fg-primary);
+}
+.g-switcher:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-switcher[data-preview="focus"] {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-switcher:not([data-selected="true"]):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+.g-switcher:not([data-selected="true"])[data-preview="focus"] {
+  background: transparent;
+  color: var(--color-fg-primary);
+  box-shadow: none;
+}
+.g-switcher:disabled,
+.g-switcher[data-state="disabled"] {
+  pointer-events: none;
+  cursor: default;
+  background: var(--color-bg-disabled);
+  color: var(--color-fg-disabled);
+  box-shadow: none;
+}
+
+.g-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--size-icon-md);
+  color: var(--color-fg-primary);
+}
+.g-status[data-type="danger"] { color: var(--color-fg-danger); }
+.g-status__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  flex: none;
+}
+.g-status__icon .g-icon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+.g-divider[data-orientation="horizontal"] { width: 432px; height: 1px; background: var(--color-border-subtle); border: 0; }
+.g-divider[data-orientation="vertical"] { width: 1px; height: 240px; background: var(--color-border-subtle); border: 0; }

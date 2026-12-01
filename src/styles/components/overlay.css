@@ -1,0 +1,141 @@
+/* 452px: DS_Graphene, 07 Overlay / Dialog · Confirm · Confirm_Danger · Form — единая ширина панели.
+   Заливка color/bg/surface-overlay. Углы radius/control.
+   Footer padding-top 16 sits on top of the panel gap 16, as on the file. */
+.g-panel {
+  box-sizing: border-box;
+  width: 452px;
+  max-width: calc(100vw - var(--space-32));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface-overlay);
+  color: var(--color-fg-primary);
+  box-shadow: 0 var(--space-4) var(--space-16) var(--color-shadow-window);
+}
+.g-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+.g-panel__title { margin: 0; color: var(--color-fg-primary); }
+.g-panel__body { margin: 0; color: var(--color-fg-secondary); }
+.g-panel__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.g-panel__fields .g-field { width: 100%; }
+.g-panel__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-16);
+  padding-top: var(--space-16);
+}
+/* 294×: DS_Graphene, 07 Overlay / Popover. Заливка color/bg/surface-raised. Углы radius/control.
+   Master shadow is the two color/shadow/overlay drops. The two Header+Body+Actions instances
+   on the page override it with Shadow/window (y 4, blur 16). */
+.g-popover {
+  box-sizing: border-box;
+  width: 294px;
+  padding: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface-raised);
+  color: var(--color-fg-primary);
+  box-shadow:
+    0 var(--space-2) 6px var(--color-shadow-overlay),
+    0 var(--space-8) var(--space-24) var(--color-shadow-overlay);
+}
+.g-popover--window {
+  box-shadow: 0 var(--space-4) var(--space-16) var(--color-shadow-window);
+}
+.g-popover__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.g-popover__icon { width: var(--size-icon-md); height: var(--size-icon-md); flex: none; color: var(--color-fg-primary); }
+.g-popover__title { margin: 0; color: var(--color-fg-primary); }
+.g-popover__divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--color-border-subtle);
+}
+.g-popover__body { margin: 0; color: var(--color-fg-secondary); }
+.g-popover__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-top: var(--space-8);
+}
+
+/* 250px: DS_Graphene, 07 Overlay / Ctx_Option. Master frame is 249.55; page label is 250. Default и Active — radius/control. */
+.g-ctx-option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 250px;
+  margin: 0;
+  padding: var(--space-12);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-fg-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.g-ctx-option[data-state="active"] { background: var(--color-bg-selected); }
+.g-ctx-option:focus-visible {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-ctx-option__icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+/* 12px: DS_Graphene, 07 Overlay / Ctx_Option Icon/Check. Not on the icon scale. */
+.g-ctx-option__check { width: 12px; height: 12px; }
+.g-ctx-option__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  /* 1px: DS_Graphene, 07 Overlay / Ctx_Option, title to sub. Not on the space scale. */
+  gap: 1px;
+}
+.g-ctx-option__title,
+.g-ctx-option__sub { width: 100%; }
+.g-ctx-option__sub { color: var(--color-fg-tertiary); }
+.g-ctx-option[data-state="active"] .g-ctx-option__sub { color: var(--color-fg-secondary); }
+
+/* 264px: DS_Graphene, 07 Overlay / AI_Option_Menu. Not on the space scale. Default и Active — radius/control. */
+.g-ai-option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 264px;
+  min-height: var(--space-40);
+  margin: 0;
+  padding: var(--space-12);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-fg-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.g-ai-option[data-state="active"] { background: var(--color-bg-selected); }
+.g-ai-option:focus-visible {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-ai-option__icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.g-ai-option__title { flex: 1; min-width: 0; }

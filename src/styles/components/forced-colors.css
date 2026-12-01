@@ -1,0 +1,284 @@
+/* Windows forced colors. Браузер обнуляет box-shadow и подменяет обычные цвета.
+   Здесь только системные ключевые слова и уже существующий --size-focus.
+   1px — толщина inset-обводки файла, которую тень больше не рисует. */
+@media (forced-colors: active) {
+  .g-button,
+  .g-menu-toggle__btn,
+  .g-feedback__close {
+    box-sizing: border-box;
+    border: 1px solid ButtonText;
+  }
+  .g-button[data-family="primary"]:not(:disabled):not([data-state="disabled"]),
+  .g-button[data-family="danger"]:not(:disabled):not([data-state="disabled"]) {
+    background-color: ButtonText;
+    color: ButtonFace;
+  }
+  .g-link:not([aria-disabled="true"]) { color: LinkText; }
+
+  :is(
+    .g-button,
+    .g-link,
+    .g-tab,
+    .g-menu-item,
+    .g-nav,
+    .g-check,
+    .g-radio,
+    .g-toggle,
+    .g-switcher,
+    .g-day,
+    .g-label-header,
+    .g-data-item,
+    .g-menu-toggle__btn
+  ):is(
+    :disabled,
+    [data-state="disabled"],
+    [data-state="read-only"],
+    [aria-disabled="true"],
+    [aria-readonly="true"],
+    [data-disabled],
+    [data-readonly]
+  ) {
+    color: GrayText;
+    border-color: GrayText;
+  }
+
+  .g-field__box {
+    background-color: Field;
+    border-bottom: 1px solid ButtonText;
+  }
+  .g-field__control,
+  .g-field__area {
+    color: FieldText;
+    caret-color: FieldText;
+    background-color: transparent;
+  }
+  .g-field__control::placeholder,
+  .g-field__area::placeholder { color: GrayText; }
+  .g-field__required { color: Highlight; }
+  .g-field[data-state="error"] .g-field__box,
+  .g-field[data-state="error"][data-preview="focus"] .g-field__box,
+  .g-field[data-state="error"]:not([data-preview]):focus-within .g-field__box { border-bottom-color: Highlight; }
+  .g-field[data-state="disabled"] .g-field__box,
+  .g-field[data-state="read-only"] .g-field__box { border-bottom-color: GrayText; }
+  .g-field[data-state="disabled"] :is(.g-field__label, .g-field__control, .g-field__area),
+  .g-field[data-state="read-only"] :is(.g-field__label, .g-field__control, .g-field__area) { color: GrayText; }
+
+  .g-check__box { border: 1px solid ButtonText; }
+  .g-check:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+  .g-check[data-preview="focus"] {
+    outline: var(--size-focus) solid Highlight;
+    outline-offset: 1px;
+  }
+  .g-check[data-selected="true"] .g-check__box { border-color: Highlight; }
+  .g-check:disabled .g-check__box,
+  .g-check[data-state="disabled"] .g-check__box,
+  .g-check[data-state="read-only"] .g-check__box { border-color: GrayText; }
+
+  .g-radio::before {
+    box-sizing: border-box;
+    border: 1px solid ButtonText;
+  }
+  .g-radio__dot { background-color: ButtonText; }
+  .g-radio:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
+  .g-radio[data-preview="focus"],
+  .g-radio[data-size="16"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled)[data-selected="true"],
+  .g-radio[data-size="16"][data-preview="focus"][data-selected="true"] {
+    outline: var(--size-focus) solid Highlight;
+    outline-offset: 1px;
+  }
+  .g-radio[data-selected="true"]::before { border-color: Highlight; }
+  .g-radio:disabled::before,
+  .g-radio[data-state="disabled"]::before,
+  .g-radio[data-state="read-only"]::before { border-color: GrayText; }
+  .g-radio:disabled .g-radio__dot,
+  .g-radio[data-state="disabled"] .g-radio__dot,
+  .g-radio[data-state="read-only"] .g-radio__dot { background-color: GrayText; }
+
+  .g-toggle,
+  .g-switcher { border: 1px solid ButtonText; }
+  .g-toggle__knob { background-color: ButtonText; }
+  .g-toggle[data-on="true"] {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+  .g-toggle[data-on="true"] .g-toggle__knob {
+    background-color: HighlightText;
+    color: Highlight;
+  }
+  .g-toggle:disabled,
+  .g-toggle[data-state="disabled"],
+  .g-toggle[data-state="read-only"],
+  .g-toggle:disabled[data-on="true"],
+  .g-toggle[data-state="disabled"][data-on="true"],
+  .g-toggle[data-state="read-only"][data-on="true"] {
+    opacity: 1;
+    background-color: Canvas;
+    border-color: GrayText;
+    color: GrayText;
+  }
+  .g-toggle:disabled .g-toggle__knob,
+  .g-toggle[data-state="disabled"] .g-toggle__knob,
+  .g-toggle[data-state="read-only"] .g-toggle__knob,
+  .g-toggle:disabled:not([data-on="true"]) .g-toggle__knob,
+  .g-toggle[data-state="disabled"]:not([data-on="true"]) .g-toggle__knob,
+  .g-toggle:disabled[data-on="true"] .g-toggle__knob,
+  .g-toggle[data-state="disabled"][data-on="true"] .g-toggle__knob {
+    opacity: 1;
+    background-color: GrayText;
+    color: Canvas;
+  }
+  .g-button:disabled,
+  .g-button[data-state="disabled"] { background-color: Canvas; }
+
+  .g-tab { border-bottom: 1px solid ButtonText; }
+  .g-tab[data-selected="true"],
+  .g-menu-item[data-active="true"],
+  .g-menu-toggle__btn[data-selected="true"],
+  .g-switcher[data-selected="true"],
+  .g-select-menu__item[aria-selected="true"],
+  .g-ctx-option[data-state="active"],
+  .g-ai-option[data-state="active"],
+  .g-label-header[data-selected="true"],
+  .g-data-item[data-state="selected"],
+  .g-data-item[aria-selected="true"],
+  .g-day[aria-selected="true"],
+  .g-year[data-current="true"] .g-year__pill,
+  .g-year[aria-selected="true"] .g-year__pill {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+  .g-tab[data-selected="true"],
+  .g-switcher[data-selected="true"] { border-color: HighlightText; }
+  .g-ctx-option[data-state="active"] .g-ctx-option__sub,
+  .g-data-item[data-state="selected"] :is(.g-data-item__leading, .g-data-item__title, .g-data-item__supporting, .g-data-item__meta, .g-data-item__aside),
+  .g-data-item[aria-selected="true"] :is(.g-data-item__leading, .g-data-item__title, .g-data-item__supporting, .g-data-item__meta, .g-data-item__aside),
+  .g-label-header[data-selected="true"] .g-button {
+    color: HighlightText;
+    border-color: HighlightText;
+  }
+  .g-data-item[data-state="disabled"] :is(.g-data-item__leading, .g-data-item__title, .g-data-item__supporting, .g-data-item__meta, .g-data-item__aside),
+  .g-label-header[data-state="disabled"] .g-button {
+    color: GrayText;
+    border-color: GrayText;
+  }
+  .g-table tbody tr[data-state="selected"],
+  .g-table tbody tr[data-state="selected"] td {
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: HighlightText;
+  }
+  .g-tree__row--leaf[aria-selected="true"] .g-tree__body,
+  .g-tree__row--leaf[data-state="selected"] .g-tree__body {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+  .g-tree__row--leaf:focus-visible .g-tree__body,
+  .g-tree__row--leaf[data-preview="focus"] .g-tree__body {
+    outline: var(--size-focus) solid Highlight;
+    outline-offset: 1px;
+  }
+  .g-day[data-type="today"] { border: 1px solid Highlight; }
+  .g-day[aria-selected="true"] { border-color: HighlightText; }
+  .g-day[data-type="range"]:not([aria-selected="true"]) {
+    background-color: SelectedItem;
+    color: SelectedItemText;
+  }
+  .g-day:disabled,
+  .g-day[data-state="disabled"],
+  .g-day[data-type="range"]:disabled,
+  .g-day[data-type="range"][data-state="disabled"] {
+    background-color: Canvas;
+    color: GrayText;
+    border-color: GrayText;
+  }
+
+  .g-slider__rail { background-color: ButtonText; }
+  .g-slider__thumb {
+    box-sizing: border-box;
+    background-color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .g-slider__input:focus-visible + .g-slider__thumb,
+  .g-slider:has(.g-slider__input:focus-visible) .g-slider__thumb { outline-color: Highlight; }
+  .g-slider[data-disabled],
+  .g-slider[data-state="disabled"],
+  .g-slider[data-readonly],
+  .g-slider[data-state="read-only"] { opacity: 1; }
+  .g-slider[data-disabled] :is(.g-slider__thumb, .g-slider__rail),
+  .g-slider[data-state="disabled"] :is(.g-slider__thumb, .g-slider__rail),
+  .g-slider[data-readonly] :is(.g-slider__thumb, .g-slider__rail),
+  .g-slider[data-state="read-only"] :is(.g-slider__thumb, .g-slider__rail) {
+    background-color: GrayText;
+    border-color: GrayText;
+  }
+
+  .g-panel,
+  .g-popover,
+  .g-picker__panel,
+  .g-select-menu,
+  .g-feedback,
+  .g-event,
+  .g-card,
+  .g-login,
+  .g-tree,
+  .g-data-list {
+    background-color: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  .g-event[data-state="error"],
+  .g-event[data-state="error"] .g-event__name {
+    color: Highlight;
+    border-color: Highlight;
+  }
+  .g-divider,
+  .g-popover__divider,
+  .g-prop__line,
+  .g-data-item__line,
+  .g-tree__stem,
+  .g-tree__guide::before,
+  .g-tree__guide::after,
+  .g-marker__card::before { background-color: CanvasText; }
+  .g-table th,
+  .g-table td,
+  .g-tree__expander { border-color: CanvasText; }
+  .g-table thead th {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  .g-table-scroll { scrollbar-color: CanvasText Canvas; }
+  .g-tree__expander:not(:disabled):focus-visible,
+  .g-tree__expander:not(:disabled)[data-preview="focus"] { border-color: Highlight; }
+  .g-tree__expander:disabled,
+  .g-tree__row--group[data-disabled],
+  .g-tree__row--group[data-disabled] .g-tree__expander {
+    color: GrayText;
+    border-color: GrayText;
+  }
+
+  .g-shell { background-color: Canvas; color: CanvasText; }
+  .g-shell ::selection { background-color: Highlight; color: HighlightText; }
+
+  .g-graph-tip__fill { fill: Canvas; }
+  .g-graph-tip__stroke { fill: CanvasText; }
+  .g-graph-tip,
+  .g-graph-tip__series,
+  .g-graph-tip__phase { color: CanvasText; }
+
+  .g-marker__ring { border-color: CanvasText; }
+  .g-marker__dot,
+  .g-marker__head { background-color: ButtonText; color: ButtonFace; }
+  .g-marker__stem { color: ButtonText; }
+  .g-marker__row { background-color: Canvas; color: CanvasText; }
+
+  .g-label {
+    border: 1px solid ButtonText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  .g-label[data-name="no"] {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}

@@ -1,11 +1,11 @@
-# Стыковка DS_Test и прода Упрдор
+# Стыковка DS_Graphene и прода Упрдор
 
 Документ для разработчика и для агента Cursor в репозитории прода.
 Спека вида — файлы рядом, `docs/*-code-contract.md`. Этот файл говорит, **в каком порядке** их сажать в Vue и чего не переписывать.
 
 Живой продукт: **DOMINION – Упрдор**, `https://uprdor.awada.ru`. Vue 3, кит `g-*` (`BaseButton`, `BaseInput`, `DataTable`, диалоги, док). Репозитория прода в папке `Доминион-2` нет: здесь только контракт.
 
-Дата: октябрь 2026. Источник вида — **DS_Test**, не текущий логин.
+Дата: октябрь 2026. Источник вида — **DS_Graphene**, не текущий логин.
 
 ---
 
@@ -64,7 +64,8 @@
 | Оболочка, док, логин | `shell-menu-contract.md` |
 | Дерево устройств | `tree-code-contract.md` |
 | Дата и календарь | `datepicker-code-contract.md` |
-| Шкаф, карта, лампы | `domain-code-contract.md` |
+| Пин карты | `marker-code-contract.md` |
+| Шкаф, карта, лампы | `domain-code-contract.md` — экраны Domain, не пакет |
 | Треки | `slider-code-contract.md` |
 | Линия 1 px | `divider-code-contract.md` |
 
@@ -84,7 +85,7 @@
 | 4 | Selection | checkbox, switch | `Read-only` ≠ `Disabled`. `Toggle_item` — команда, не `Status` |
 | 5 | Одна `DataTable` | слоты | `kind` ячейки из `CellKind`. Шкаф собирается без своей вёрстки строки |
 | 6 | Оболочка | док, логин | `Login_form` без дока. `Menu_main` ширина 202, на 1280 — минимум по часам. `Dock_rail` нет |
-| 7 | Дерево и шкаф | панели | лист ≠ пункт меню. Карточка шкафа — `SHUNO_panel`, не таблица |
+| 7 | Дерево и шкаф | панели | лист ≠ пункт меню. Карточка шкафа — экран Domain, не таблица и не компонент пакета |
 | 8 | Оверлеи | диалоги | scrim на сцене, панель 452. Фильтр колонки — `Column_settings`, не новый popover |
 
 Журнал и расписание стилизовать, когда эти экраны есть в тенанте. Контракт на них уже есть (`journal`, `catalog`). Не откладывать слоты: они общие с матрицей шкафов.
@@ -174,10 +175,10 @@
 | фильтр колонки | `Column_settings` | ширина = `th`, не 248 и не центр экрана |
 | логин | `Login_form` | без `App_shell` и без дока |
 | док | `Menu_main` | default **202**. Минимум = часы + pad. Не рейка 56 |
-| пункт дока | `Menu_nav_item` | не лист дерева. Нет права — `Disabled`. Текущий экран — `Selected` |
+| пункт дока | `Menu_nav_item` | не лист дерева. Нет права — `Disabled`. Клик открывает окно, Pressed не липкий |
 | дерево | `Tree_panel` | группа `Tree_item_Group`, лист `Tree_item`. Два уровня. Expand на `Tree_expander` |
-| карта | `Map_view` + `Marker` | снимок GIS не компонент |
-| карточка шкафа | `SHUNO_panel` | лампа ≠ `Status` таблицы. Контактор — узел схемы, не кнопка |
+| карта | экран Domain + `Marker` · 08 | снимок GIS не компонент |
+| карточка шкафа | экран Domain | лампа ≠ `Status` таблицы. Контактор — узел схемы, не кнопка |
 | дата в форме | `DatePicker` | поле + один месяц. Без часов и без scrim |
 | диапазон расписания | `Calendar Card` | пять месяцев. Не `Open` у DatePicker |
 
@@ -222,7 +223,7 @@
 
 `Header` приложения — 36, на всю ширину. Заголовок страницы — `Header_screen`, не `Title_bar` внутри таблицы. `Plate` тянется: `width − 8 − dock − 8 − 8`. Числа 1694 / 1214 не фиксировать.
 
-В `Content` можно: `Table_matrix`, `Table_journal`, `Table_catalog`, `Data_grid`, `Map_view`, `SHUNO_panel`, `Tree_panel`. Нельзя: `Login_form`, `Column_settings`, `Confirm_*`, `Menu_main`.
+В `Content` из пакета: `Table_matrix`, `Table_journal`, `Table_catalog`, `Data_grid`, `Tree_panel`. Карта и карточка шкафа — экраны Domain, не компоненты пакета. Нельзя: `Login_form`, `Column_settings`, `Confirm_*`, `Menu_main`.
 
 ---
 

@@ -1,0 +1,14 @@
+/* prefers-reduced-motion: у кита нет transition. Блок в конце файла, чтобы при равной специфичности
+   перебить правило компонента. Новая animation/transition обязана иметь пару внутри media — tests/forced-colors.spec.ts. */
+@media (prefers-reduced-motion: reduce) {
+  [class^="g-"],
+  [class*=" g-"],
+  [class^="g-"]::before,
+  [class*=" g-"]::before,
+  [class^="g-"]::after,
+  [class*=" g-"]::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}

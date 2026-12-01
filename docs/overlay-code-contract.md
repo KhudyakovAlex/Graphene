@@ -1,7 +1,7 @@
 # Overlay ASUNO — контракт для кода
 
-Источник: дизайн-система **DS_Test**, доска **07 Overlay**, сентябрь 2026.
-Шрифт: **IBM Plex Sans**. Сетка: **4 px**. Радиус **0**. Панель **452**.
+Источник: дизайн-система **DS_Graphene**, доска **07 Overlay**, сентябрь 2026.
+Шрифт: **IBM Plex Sans**. Сетка: **4 px**. Радиус панели, Popover, Ctx_Option и AI_Option_Menu — **radius/control**. Панель **452**.
 
 Типы: [`overlay-code-contract.ts`](./overlay-code-contract.ts).
 Feedback (toast / Banner): [`feedback-code-contract.md`](./feedback-code-contract.md).
@@ -61,10 +61,10 @@ Feedback (toast / Banner): [`feedback-code-contract.md`](./feedback-code-contrac
 | `Confirm` | сцена | default **true** | кнопки, X, scrim, Esc |
 | `Confirm_Danger` | сцена | default **false** | **только кнопки** |
 | `Form` | сцена | default **true** | кнопки, X; scrim — если нет грязной формы |
-| `Column_settings` | сцена, `th` поверх | нет | курсор / scrim / Esc |
+| `Column_settings` | нет | нет | курсор / Esc |
 | `DatePicker` панель | нет | — | как Popover |
 
-Панель: `color/bg/surface`, ширина **452**, по центру.
+Панель: `color/bg/surface-overlay`, ширина **452**, по центру. Popover: `color/bg/surface-raised`.
 `Confirm_Danger` — `Button_Danger` на Action. Не красить всю панель danger.
 
 Слоты панели (клон, ключи общие): TEXT `Title#510:1`, `Body#510:2`; BOOLEAN `Close#510:3`, `Cancel#510:4`, `Action#510:5`. Дефолт Close у Danger **свой**, false.
@@ -123,6 +123,6 @@ TEXT `Title#492:1`, `Body#492:9`. BOOLEAN `Button 2`, `Button 3`, `Icon layers`.
   top: 50%;
   transform: translate(-50%, -50%);
   width: 452px;
-  background: var(--color-bg-surface);
+  background: var(--color-bg-surface-overlay);
 }
 ```

@@ -1,6 +1,17 @@
 <script setup lang="ts">
-defineProps<{ on?: boolean; state?: "default" | "hover" | "focus" | "disabled" | "read-only" }>();
-defineEmits<{ "update:on": [boolean] }>();
+import Icon from "./Icon.vue";
+
+const props = defineProps<{
+  on?: boolean;
+  state?: "disabled" | "read-only";
+  preview?: "default" | "hover" | "focus";
+}>();
+const emit = defineEmits<{ "update:on": [boolean] }>();
+
+function activate() {
+  if (props.state === "disabled" || props.state === "read-only") return;
+  emit("update:on", !props.on);
+}
 </script>
 
 <template>
@@ -10,10 +21,14 @@ defineEmits<{ "update:on": [boolean] }>();
     role="switch"
     :data-on="String(!!on)"
     :data-state="state"
+    :data-preview="preview"
     :disabled="state === 'disabled'"
     :aria-checked="!!on"
-    @click="$emit('update:on', !on)"
+    :aria-readonly="state === 'read-only' ? 'true' : undefined"
+    @click="activate"
   >
-    <span class="g-toggle__knob" />
+    <span class="g-toggle__knob" aria-hidden="true">
+      <Icon :name="on ? 'check' : 'close'" />
+    </span>
   </button>
 </template>

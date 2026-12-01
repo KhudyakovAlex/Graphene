@@ -1,6 +1,6 @@
 # Feedback ASUNO — контракт для кода
 
-Источник: дизайн-система **DS_Test**, доска **05 Feedback**, сентябрь 2026.
+Источник: дизайн-система **DS_Graphene**, доска **05 Feedback**, сентябрь 2026.
 Шрифт: **IBM Plex Sans**. Сетка: **4 px**. Радиус **0**.
 
 Имена в коде = имена компонентов кита. Сначала выбирают **вид**, потом tone.
@@ -31,7 +31,7 @@ Selection / `Status`: [`selection-code-contract.md`](./selection-code-contract.m
 | 2 | Ошибка или warning **поля** | Field `Error` / helper · 02 | |
 | 3 | Факт телеметрии шкафа (режим, связь) в ячейке / карточке | `Status` · 03 | |
 | 4 | Строка журнала: тип события на `tr` | `row.tone` · 06 | |
-| 5 | Карточка лога с **датой и временем** | `Event` · 08 | |
+| 5 | Карточка лога с **датой и временем** | `Event` · 05 | |
 | 6 | Hover значения на графике | `Graph_Tooltips` · 06 | |
 | 7 | Состояние **страницы / задачи**, пока оператор не исправит | `Banner` · 05 | |
 | 8 | Короткий ответ **на действие** (сохранил, команда ушла) | `Notification` · 05 | |
@@ -62,7 +62,7 @@ Selection / `Status`: [`selection-code-contract.md`](./selection-code-contract.m
 |---|---|---|---|
 | `Notification` | 05 | `Density` Default \| Compact × `Tone`. `Close` default **true**. Текст `phVal` | overlay, 338, угол |
 | `Banner` | 05 | `Tone`. `Close` default **false**. Текст `phVal` | поток Plate, один на страницу, 800 |
-| `Event` | 08 | `State` Default \| Error. TEXT Name, date, time | лента / лог, не chrome страницы |
+| `Event` | 05 | `State` Default \| Error. TEXT Name, date, time | лента / лог, не chrome страницы |
 | `Graph_Tooltips` | 06 | осей нет | якорь серии графика |
 | `Confirm` / `Confirm_Danger` | 07 | панель 452 + scrim сцены | модалка |
 | Field Error | 02 | `State=Error` | слот поля |

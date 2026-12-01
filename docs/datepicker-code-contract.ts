@@ -1,6 +1,6 @@
 /**
  * Контракт DatePicker ASUNO / Dominion.
- * Источник: DS_Test, 12 DatePicker · Calendar, сентябрь 2026.
+ * Источник: DS_Graphene, 12 DatePicker · Calendar, сентябрь 2026.
  *
  * Text_input + calendar icon + один месяц. Без часов.
  * Не Field kind. Calendar Card — та же доска, не тот же компонент.

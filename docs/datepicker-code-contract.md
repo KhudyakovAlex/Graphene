@@ -1,7 +1,7 @@
 # DatePicker ASUNO — контракт для кода
 
-Источник: дизайн-система **DS_Test**, доска **12 DatePicker · Calendar**, сентябрь 2026.
-Шрифт: **IBM Plex Sans**. Сетка: **4 px**. Радиус **0**.
+Источник: дизайн-система **DS_Graphene**, доска **12 DatePicker · Calendar**, сентябрь 2026.
+Шрифт: **IBM Plex Sans**. Сетка: **4 px**. Панель `Calendar`, `Calendar Card` и день — `radius/control`. Прямые углы у `Enabled · Range` и `Disabled · Range`.
 
 Типы: [`datepicker-code-contract.ts`](./datepicker-code-contract.ts).
 Field: доска **02**. Calendar Card: та же доска **12**, не тот же компонент.
@@ -14,7 +14,7 @@ Field: доска **02**. Calendar Card: та же доска **12**, не то�
 - `DatePicker` ≠ `Field` kind и ≠ `Calendar Card`.
 - Сборка: `Text_input` + `Calendar` (один месяц + Отменить / Применить). Без часов.
 - `Open#534:2` — видимость `Calendar`. Нет scrim. Мастер default **true** = спека Open. На доске Closed / Disabled / Read-only.
-- Поле: иконка `Icon/calendar` `12:3178`, helper **ДД.ММ.ГГГГ**. Не только placeholder.
+- Поле: иконка `Icon/calendar` `12:3178`. Формат **ДД.ММ.ГГГГ** — placeholder. Helper выключен, пока его не передали.
 - Часы расписания (шкала 24 ч, смещение от заката) — не этот компонент.
 - Атом дня — инстанс `Day_Building_Blocks` (мастер на **12** рядом с Card). State × Type, в том числе `Disabled` + `Range`. `weekdays=Yes` — колонки Сб и Вс.
 - Ширина панели **328** (месяц 280 + pad 24). Поле 280.
@@ -38,7 +38,7 @@ Field: доска **02**. Calendar Card: та же доска **12**, не то�
 
 | Слой | Роль |
 |---|---|
-| `Text_input` | дата текстом. Icon calendar. Helper формата. Label / Required — у Field |
+| `Text_input` | дата текстом. Icon calendar. Placeholder формата. Helper — только если передан. Label / Required — у Field |
 | `Calendar` | панель. `Open` |
 | `Month` | инстанс. `View=Days` · `Years`. `Caption`, `Prev`, `Next`. Сетка `Day_Building_Blocks` |
 | Footer | `Отменить` · `Применить` |
@@ -46,7 +46,7 @@ Field: доска **02**. Calendar Card: та же доска **12**, не то�
 В коде: `value`, `open`, `onApply`, `onCancel`. `disabled` / `readOnly` — `State` у `Text_input`, не VARIANT DatePicker. Нет `time`.
 
 `Calendar Card`: TEXT `Range#562:1` — подпись диапазона. start/end — код, не оси.
-Формат даты — helper или label Field, не только placeholder.
+Формат даты — placeholder. Helper по умолчанию скрыт.
 
 `Day_Building_Blocks`: TEXT `Name`, Type `Default` · `Today` · `Range`, State `Enabled` · `Hovered` · `Focused` · `Pressed` · `Disabled`. `weekdays=Yes` — **Сб и Вс** (колонки), не шапка Пн–Пт. Шапка недели — TEXT.
 

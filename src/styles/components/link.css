@@ -1,0 +1,30 @@
+/* DS_Graphene, 04 Navigation / Link_L · Link_M · Link_S — текст Body/L во всех трёх сетах. */
+.g-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 22px;
+  padding: var(--space-2);
+  color: var(--color-fg-link);
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+}
+.g-link:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not([aria-disabled="true"]):not(:active),
+.g-link[data-preview="hover"],
+.g-link:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):active:not([aria-disabled="true"]),
+.g-link[data-preview="pressed"] { color: var(--color-fg-link-hover); }
+.g-link:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not([aria-disabled="true"]),
+.g-link[data-preview="focus"] {
+  border-radius: var(--radius-control);
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-link[data-state="disabled"],
+.g-link[aria-disabled="true"] {
+  color: var(--color-fg-disabled);
+  pointer-events: none;
+  cursor: default;
+}

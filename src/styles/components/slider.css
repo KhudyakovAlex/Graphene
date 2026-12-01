@@ -1,0 +1,110 @@
+/* DS_Graphene, 10 Slider: Horizontal 432×24, Vertical 24×432.
+   Slider_rail is a 1px line, stroke 8px centered, dash 2/2.
+   Default, hover and disabled use color/border/subtle. Read-only uses color/border/muted.
+   Thumb 12×24 / 24×12: fg/secondary, hover fg/primary, disabled and read-only fg/disabled.
+   Disabled assembly opacity 40% is the component node (561:24333, 562:24334), not a token.
+   Specimens park the thumb at x/y 127. */
+.g-slider {
+  --g-slider-pos: 0;
+  --g-slider-rail: var(--color-border-subtle);
+  position: relative;
+  display: inline-block;
+  width: 432px;
+  max-width: 100%;
+  height: var(--space-24);
+}
+.g-slider[data-orientation="vertical"] {
+  width: var(--space-24);
+  height: 432px;
+  cursor: pointer;
+  touch-action: none;
+}
+.g-slider[data-orientation="vertical"][data-disabled],
+.g-slider[data-orientation="vertical"][data-readonly] {
+  cursor: default;
+}
+.g-slider__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--space-8);
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--g-slider-rail) 0 var(--space-2),
+    transparent var(--space-2) calc(var(--space-2) * 2)
+  );
+}
+.g-slider[data-orientation="vertical"] .g-slider__rail {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  right: auto;
+  width: var(--space-8);
+  height: auto;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    180deg,
+    var(--g-slider-rail) 0 var(--space-2),
+    transparent var(--space-2) calc(var(--space-2) * 2)
+  );
+}
+.g-slider__thumb {
+  position: absolute;
+  top: 0;
+  left: calc((100% - var(--space-12)) * var(--g-slider-pos) / 100);
+  width: var(--space-12);
+  height: var(--space-24);
+  border-radius: var(--radius-none);
+  background: var(--color-fg-secondary);
+  pointer-events: none;
+}
+.g-slider[data-orientation="vertical"] .g-slider__thumb {
+  top: auto;
+  left: 0;
+  bottom: calc((100% - var(--space-12)) * var(--g-slider-pos) / 100);
+  width: var(--space-24);
+  height: var(--space-12);
+}
+.g-slider[data-disabled],
+.g-slider[data-state="disabled"] {
+  opacity: 0.4;
+}
+.g-slider:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not([data-disabled]):not([data-readonly]):hover .g-slider__thumb,
+.g-slider[data-preview="hover"] .g-slider__thumb {
+  background: var(--color-fg-primary);
+}
+.g-slider[data-disabled] .g-slider__thumb,
+.g-slider[data-state="disabled"] .g-slider__thumb {
+  background: var(--color-fg-disabled);
+}
+.g-slider[data-readonly],
+.g-slider[data-state="read-only"] {
+  --g-slider-rail: var(--color-border-muted);
+}
+.g-slider[data-readonly] .g-slider__thumb,
+.g-slider[data-state="read-only"] .g-slider__thumb {
+  background: var(--color-fg-disabled);
+}
+.g-slider__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.g-slider[data-orientation="vertical"] .g-slider__input {
+  pointer-events: none;
+}
+.g-slider[data-disabled] .g-slider__input,
+.g-slider[data-readonly] .g-slider__input {
+  cursor: default;
+}
+.g-slider__input:focus-visible + .g-slider__thumb,
+.g-slider:has(.g-slider__input:focus-visible) .g-slider__thumb {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}

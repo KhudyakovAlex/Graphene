@@ -1,22 +1,16 @@
 /**
- * Контракт Domain ASUNO / Dominion.
- * Источник: DS_Test, 08 Domain, сентябрь 2026.
+ * Продуктовая доска Domain. Не страница кита и не публичный компонент.
+ * Источник: DS_Graphene, страница Domain.
  *
- * Calendar Card ≠ DatePicker. Оба · 12. Event ≠ Banner.
- * Индикатор шкафа ≠ Status ячейки.
+ * Marker — 08. Event — 05. Status — 03.
+ * Map_view, SHUNO_panel, indicator_* и контактор остаются на Domain.
  *
- * DatePicker: ./shell-menu-contract.ts
+ * Marker: ./marker-code-contract.ts
  * Feedback / Event: ./feedback-code-contract.ts
+ * DatePicker: ./shell-menu-contract.ts
  */
 
-export type DomainSurface =
-  | "event"
-  | "marker"
-  | "map-view"
-  | "shuno-panel"
-  | "indicator"
-  | "calendar-card"
-  | "date-picker";
+export type ProductScreen = "map-view" | "shuno-panel" | "indicator" | "contactor";
 
 export type IndicatorKind = "door" | "fire" | "connection";
 export type IndicatorState = "on" | "off";
@@ -31,19 +25,7 @@ export const DOMAIN_LIGHT_ON = "color/domain/light-on" as const;
 
 export const CALENDAR_CARD_RANGE = "Range#562:1";
 
-export type CalendarCard = {
-  range: string;
-};
-
-export type EventState = "default" | "error";
-
-export type DomainEvent = {
-  name: string;
-  date: string;
-  time: string;
-  state?: EventState;
-};
-
+/** Куда вести вопрос. Атомы кита названы страницами, экраны Domain — product. */
 export function pickDomainSurface(q: {
   chartHover?: boolean;
   logCard?: boolean;
@@ -53,8 +35,8 @@ export function pickDomainSurface(q: {
   lamp?: boolean;
   scheduleRange?: boolean;
   dateField?: boolean;
-}): DomainSurface | null {
-  if (q.chartHover) return null;
+}): "graph-tooltip" | "event" | "marker" | ProductScreen | "calendar-card" | "date-picker" | null {
+  if (q.chartHover) return "graph-tooltip";
   if (q.logCard) return "event";
   if (q.mapPin) return "marker";
   if (q.mapScreen) return "map-view";

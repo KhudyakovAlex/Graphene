@@ -1,6 +1,6 @@
 /**
  * Контракт Slider ASUNO / Dominion.
- * Источник: DS_Test, 10 Slider, сентябрь 2026.
+ * Источник: DS_Graphene, 10 Slider, сентябрь 2026.
  *
  * Одно значение. Не два бегунка. Не Field. Не дата.
  * Thumb = Value_indicator · 10. Slider — сет Orientation × State.

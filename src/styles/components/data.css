@@ -1,0 +1,449 @@
+.g-table-scroll {
+  position: relative;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-bg-surface-hover) transparent;
+}
+.g-table-scroll::-webkit-scrollbar { width: var(--space-8); height: var(--space-8); }
+.g-table-scroll::-webkit-scrollbar-track { background: transparent; }
+.g-table-scroll::-webkit-scrollbar-thumb { background: var(--color-bg-surface-hover); }
+.g-table-scroll::-webkit-scrollbar-thumb:hover,
+.g-table-scroll::-webkit-scrollbar-thumb:active { background: var(--color-fg-tertiary); }
+.g-table-scroll::-webkit-scrollbar-button { display: none; }
+
+.g-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  color: var(--color-fg-primary);
+}
+.g-table th,
+.g-table td {
+  box-sizing: border-box;
+  height: var(--space-40);
+  padding: 0 var(--space-12);
+  border: 0;
+  border-right: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: transparent;
+  vertical-align: middle;
+}
+.g-table th:first-child,
+.g-table td:first-child { border-left: 1px solid var(--color-border-subtle); }
+.g-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+  color: var(--color-fg-secondary);
+}
+.g-table th[data-header="filter"] {
+  padding: 0 var(--space-4) 0 var(--space-12);
+  color: var(--color-fg-tertiary);
+}
+/* DS_Graphene, 06 Data / Cell_Header and Cell_Header_Filter: surface is the lower fill, the state wash sits on top. */
+.g-table th[data-header="filter"][data-preview="hover"]:not([data-hide]) {
+  position: sticky;
+  z-index: 3;
+  background-color: var(--color-bg-surface);
+  background-image: linear-gradient(var(--color-bg-selected), var(--color-bg-selected));
+  color: var(--color-fg-primary);
+}
+.g-table th[data-header="filter"][data-state="active"]:not([data-hide]) {
+  position: sticky;
+  z-index: 3;
+  background-color: var(--color-bg-surface);
+  background-image: linear-gradient(var(--color-bg-surface-hover), var(--color-bg-surface-hover));
+  color: var(--color-fg-primary);
+}
+.g-table th[data-header="filter"]:hover:not([data-hide]):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not([data-state="active"]) {
+  background-color: var(--color-bg-surface);
+  background-image: linear-gradient(var(--color-bg-selected), var(--color-bg-selected));
+  color: var(--color-fg-primary);
+}
+.g-table th[data-hide],
+.g-table td[data-kind="hide"] {
+  width: var(--space-24);
+  padding: 0;
+  text-align: center;
+}
+.g-table__th-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.g-table__th-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* DS_Graphene, 06 Data / Cell_Header_Filter: tools are Button_icon_M 24 and Button_arrow_S 20, item gap 2. */
+.g-table__th-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+.g-table__th-tools .g-button { flex: none; }
+.g-table__text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.g-table td[data-kind="action"] { text-overflow: clip; }
+.g-table__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.g-table tbody tr[data-tone="danger"] { background: var(--color-bg-danger-row); }
+.g-table tbody tr[data-tone="warning"] { background: var(--color-bg-warning-row); }
+.g-table tbody tr[data-tone="info"] { background: var(--color-bg-info-row); }
+.g-table tbody tr[data-tone="danger"] td { color: var(--color-fg-danger); }
+.g-table[data-kind="catalog"] tbody tr:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not([data-state="selected"]):hover,
+.g-table tbody tr[data-preview="hover"] { background: var(--color-bg-surface-hover); }
+.g-table tbody tr[data-state="selected"] { background: var(--color-bg-selected); }
+.g-table td[data-kind="checkbox"],
+.g-table td[data-kind="toggle"],
+.g-table td[data-kind="status"][data-label="false"] {
+  padding: 0 var(--space-8);
+}
+.g-table col[data-hide] { width: var(--space-24); }
+.g-table tr[data-section] td {
+  height: var(--space-32);
+  background: var(--color-bg-surface-hover);
+  color: var(--color-fg-secondary);
+}
+/* Таблицы остаются без скругления: контролы внутри них — --radius-none. */
+:is(.g-table-scroll, .g-table-settings) :is(.g-button, .g-menu-toggle__btn) {
+  border-radius: var(--radius-none);
+}
+.g-table-settings {
+  position: fixed;
+  z-index: 32;
+}
+
+/* DS_Graphene, 06 Data / Column_settings 516:7357.
+   Master is 248 wide; the table anchor overrides width. 216 is the column minimum in the table contract.
+   Auto-layout: padding 4 0 4 0, gap 4.
+   Menu rows are Menu_list_item_S with the right icon hidden. Resting fill is empty.
+   Hover is color/bg/surface-hover. Focus is a 2px outside ring, color/border/focus, 1px gap.
+   The set has no Pressed variant.
+   Two shadows match the file: color/shadow/overlay, offsets 2 and 8, radii 6 and 24.
+   6px blur is the file radius and is not on the space scale.
+   Values list is Frame 248: color/bg/sunken, pad 8, gap 8, height hugs. Scroll in the file is the CSS spec, not a layer. */
+.g-colset {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 248px;
+  min-width: 216px;
+  max-width: 100%;
+  padding: var(--space-4) 0;
+  background: var(--color-bg-surface-raised);
+  color: var(--color-fg-primary);
+  box-shadow:
+    0 var(--space-2) 6px var(--color-shadow-overlay),
+    0 var(--space-8) var(--space-24) var(--color-shadow-overlay);
+}
+.g-colset__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--size-button-sm);
+  padding: var(--space-4) var(--space-8) var(--space-4) var(--space-12);
+  border: 0;
+  background: transparent;
+  color: var(--color-fg-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.g-colset__item .g-icon { width: 12px; height: 12px; flex: none; }
+.g-colset__item .g-text-body-s {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.g-colset__item:hover { background: var(--color-bg-surface-hover); }
+.g-colset__item:focus-visible {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-colset__rule { display: block; height: 1px; background: var(--color-border-subtle); flex: none; }
+.g-colset__filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-12);
+}
+.g-colset__filter .g-field { width: 100%; }
+.g-colset__filter-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-fg-primary);
+}
+.g-colset__filter-head .g-icon { width: 12px; height: 12px; flex: none; }
+.g-colset__values {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-4);
+}
+.g-colset__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  padding: var(--space-8);
+  background: var(--color-bg-sunken);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-bg-surface-hover) transparent;
+}
+.g-colset__list::-webkit-scrollbar { width: var(--space-4); height: var(--space-4); }
+.g-colset__list::-webkit-scrollbar-track { background: transparent; }
+.g-colset__list::-webkit-scrollbar-thumb { background: var(--color-bg-surface-hover); border-radius: 0; }
+.g-colset__list:hover::-webkit-scrollbar { width: var(--space-8); height: var(--space-8); }
+.g-colset__list:hover::-webkit-scrollbar-thumb,
+.g-colset__list::-webkit-scrollbar-thumb:active { background: var(--color-fg-tertiary); }
+.g-colset__list::-webkit-scrollbar-button { display: none; }
+.g-colset__value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--space-20);
+  color: var(--color-fg-primary);
+}
+.g-colset__value .g-text-body-m {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.g-colset__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-4) var(--space-4) 0;
+}
+
+/* DS_Graphene, 06 Data / Graph_Tooltips master 241:10374.
+   Frame 100 hugs text: padding 10 16 12 16, gap 4. Top 10 is not on the space scale.
+   Union 623:733 is one path: body plus a centered tail, base 10.792, tip 9.3462 below the body.
+   Body corners are radius/control. The tail stays sharp. The 1px inside stroke is the evenodd ring of that path.
+   Fill is color/bg/surface-raised.
+   Shadows are the two color/shadow/overlay drops on the union (blur 6 and 24). */
+.g-graph-tip {
+  display: inline-grid;
+  width: max-content;
+  max-width: 100%;
+  color: var(--color-fg-primary);
+  text-align: center;
+}
+.g-graph-tip__shape {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.g-graph-tip__body {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  padding: 10px var(--space-16) var(--space-12);
+}
+.g-graph-tip__fill { fill: var(--color-bg-surface-raised); }
+.g-graph-tip__stroke { fill: var(--color-border-subtle); }
+.g-graph-tip__shadow { flood-color: var(--color-shadow-overlay); }
+.g-graph-tip__value,
+.g-graph-tip__series,
+.g-graph-tip__phase { position: relative; z-index: 1; }
+.g-graph-tip__series,
+.g-graph-tip__phase { color: var(--color-fg-secondary); }
+
+/* DS_Graphene, 06 Data / Property_row 360×32. Label slot is 108 in the file. */
+.g-prop-list,
+.g-prop {
+  box-sizing: border-box;
+  width: 360px;
+  max-width: 100%;
+  background: var(--color-bg-surface);
+  color: var(--color-fg-primary);
+}
+.g-prop-list .g-prop { width: 100%; }
+.g-prop-list__head,
+.g-data-list__head {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--space-8) var(--space-12);
+  color: var(--color-fg-primary);
+}
+.g-prop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  height: var(--space-32);
+  padding: var(--space-8) var(--space-12);
+}
+.g-prop__label {
+  width: 108px;
+  flex: none;
+  overflow: hidden;
+  color: var(--color-fg-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.g-prop__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-fg-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.g-prop__value[data-tone="danger"] { color: var(--color-fg-danger); }
+.g-prop__line,
+.g-data-item__line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--color-border-subtle);
+}
+
+/* DS_Graphene, 06 Data / Data_list_item. Width 420. Status slot 120. */
+.g-data-list {
+  box-sizing: border-box;
+  width: 420px;
+  max-width: 100%;
+  background: var(--color-bg-surface);
+  color: var(--color-fg-primary);
+}
+.g-data-list .g-data-item { width: 100%; }
+.g-data-item {
+  border-radius: var(--radius-none);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  box-sizing: border-box;
+  width: 420px;
+  max-width: 100%;
+  padding: var(--space-12);
+  background: transparent;
+  color: var(--color-fg-primary);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+.g-data-item__leading { flex: none; color: var(--color-fg-primary); }
+.g-data-item__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  overflow: hidden;
+}
+/* DS_Graphene, 06 Data / Data_list_item Title. Fixed 123, height hugs, sample wraps. */
+.g-data-item__title {
+  width: 123px;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-fg-primary);
+  white-space: normal;
+}
+.g-data-item__supporting,
+.g-data-item__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.g-data-item__supporting,
+.g-data-item__aside { color: var(--color-fg-secondary); }
+.g-data-item__meta { color: var(--color-fg-tertiary); }
+.g-data-item__aside { flex: none; }
+.g-data-item__status { width: 120px; flex: none; }
+.g-data-item:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):not([data-state="selected"]):hover { background: var(--color-bg-surface-hover); }
+.g-data-item[data-preview="hover"] { background: var(--color-bg-surface-hover); }
+.g-data-item[data-state="selected"] { background: var(--color-bg-selected); }
+.g-data-item:focus-visible,
+.g-data-item[data-preview="focus"] {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.g-data-item[data-state="disabled"] {
+  background: var(--color-bg-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+.g-data-item[data-state="disabled"] .g-data-item__leading,
+.g-data-item[data-state="disabled"] .g-data-item__title,
+.g-data-item[data-state="disabled"] .g-data-item__supporting,
+.g-data-item[data-state="disabled"] .g-data-item__meta,
+.g-data-item[data-state="disabled"] .g-data-item__aside {
+  color: var(--color-fg-disabled);
+}
+
+/* DS_Graphene, 06 Data / Data_grid. Toolbar padding 10 is not on the space scale. */
+.g-data-grid {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  background: var(--color-bg-surface);
+  color: var(--color-fg-primary);
+}
+.g-data-grid__toolbar,
+.g-data-grid__total {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--space-40);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+}
+.g-data-grid__toolbar { gap: var(--space-8); padding: 10px var(--space-12); }
+.g-data-grid__title { flex: 1; min-width: 0; color: var(--color-fg-primary); }
+.g-data-grid__total { gap: 0; padding: 10px 10px 10px 0; }
+.g-data-grid__total-label { flex: 1; min-width: 0; padding: 0 var(--space-12); color: var(--color-fg-primary); }
+.g-data-grid__total-value { flex: none; padding: 0 var(--space-12); color: var(--color-fg-primary); }
+.g-data-grid__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  height: 160px;
+  padding: var(--space-32);
+  background: var(--color-bg-surface);
+  text-align: center;
+}
+.g-data-grid__empty .g-icon { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-fg-secondary); }
+.g-data-grid__empty-title { color: var(--color-fg-primary); }
+.g-data-grid__empty-copy { color: var(--color-fg-secondary); }

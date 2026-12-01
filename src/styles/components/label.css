@@ -1,0 +1,29 @@
+.g-label {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  height: var(--size-button-sm);
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+}
+/* 12px: DS_Graphene, 03 Selection / Label_S — Icon/Hand & Icon/sunrise 12×12. */
+.g-label__icon { width: 12px; height: 12px; flex: none; }
+.g-label[data-name="hand"] {
+  background: var(--color-bg-warning-subtle);
+  color: var(--color-fg-warning);
+}
+.g-label[data-name="astro"] {
+  background: var(--color-domain-phase-c-subtle);
+  color: var(--color-domain-phase-c);
+}
+.g-label[data-name="yes"] {
+  background: var(--color-bg-success-subtle);
+  color: var(--color-status-success);
+}
+.g-label[data-name="no"] {
+  background: var(--color-bg-disabled);
+  color: var(--color-fg-disabled);
+}
