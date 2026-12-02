@@ -3,6 +3,7 @@ import { mount } from "@vue/test-utils";
 import { axe } from "vitest-axe";
 import Button from "../src/components/Button.vue";
 import { componentRules, readComponentsCss } from "./css-rules";
+import { mountVariants } from "./mount-variants";
 
 function mountButton(props: Record<string, unknown> = {}, slots?: { default: string }) {
   return mount(Button, { props, slots });
@@ -17,6 +18,7 @@ describe("Button: кто принимает действие", () => {
     });
     const button = wrapper.get("button");
 
+    expect(button.attributes("type")).toBe("button");
     expect(button.attributes("data-state")).toBeUndefined();
     expect(button.attributes("disabled")).toBeUndefined();
     expect(button.attributes("aria-busy")).toBeUndefined();
@@ -57,24 +59,38 @@ describe("Button: кто принимает действие", () => {
     expect(wrapper.get("span").text()).toBe("Сохранить");
   });
 
-  it.each(["hover", "pressed", "focus"] as const)("%s остаётся доступной", (preview) => {
-    const button = mountButton({ preview }, { default: "Сохранить" }).get("button");
-    expect(button.attributes("data-state")).toBeUndefined();
-    expect(button.attributes("data-preview")).toBe(preview);
-    expect((button.element as HTMLButtonElement).disabled).toBe(false);
-    expect(button.attributes("aria-busy")).toBeUndefined();
-  });
+  mountVariants(
+    Button,
+    (["hover", "pressed", "focus"] as const).map((preview) => ({
+      name: `${preview} остаётся доступной`,
+      props: { preview },
+      slots: { default: "Сохранить" },
+    })),
+    (wrapper, variant) => {
+      const button = wrapper.get("button");
+      expect(button.attributes("data-state")).toBeUndefined();
+      expect(button.attributes("data-preview")).toBe(variant.props?.preview);
+      expect((button.element as HTMLButtonElement).disabled).toBe(false);
+      expect(button.attributes("aria-busy")).toBeUndefined();
+    },
+  );
 
-  it.each(["arrow", "windows"] as const)("у %s нет loading", (family) => {
-    const wrapper = mountButton({ family, size: "s", state: "loading" });
-    const button = wrapper.get("button");
+  mountVariants(
+    Button,
+    (["arrow", "windows"] as const).map((family) => ({
+      name: `у ${family} нет loading`,
+      props: { family, size: "s", state: "loading" },
+    })),
+    (wrapper) => {
+      const button = wrapper.get("button");
 
-    expect(button.attributes("data-state")).toBeUndefined();
-    expect((button.element as HTMLButtonElement).disabled).toBe(false);
-    expect(button.attributes("aria-busy")).toBeUndefined();
-    expect(wrapper.find(".g-icon--spin").exists()).toBe(false);
-    expect(wrapper.find(".g-icon").exists()).toBe(true);
-  });
+      expect(button.attributes("data-state")).toBeUndefined();
+      expect((button.element as HTMLButtonElement).disabled).toBe(false);
+      expect(button.attributes("aria-busy")).toBeUndefined();
+      expect(wrapper.find(".g-icon--spin").exists()).toBe(false);
+      expect(wrapper.find(".g-icon").exists()).toBe(true);
+    },
+  );
 
   it("стрелка размера m предупреждает: в файле только s и l", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);

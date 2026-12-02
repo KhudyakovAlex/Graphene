@@ -26,11 +26,13 @@
   },
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json",
-    "typecheck": "vue-tsc --noEmit",
+    "typecheck": "vue-tsc --noEmit && tsc -p tsconfig.visual.json --noEmit",
     "lint": "eslint .",
     "test": "vitest",
     "test:run": "vitest run",
-    "check": "npm run typecheck && npm run check:tokens && npm run check:icons && npm run lint && npm run test:run",
+    "test:coverage": "vitest run --coverage",
+    "test:visual": "playwright test",
+    "check": "npm run typecheck && npm run check:tokens && npm run check:icons && npm run lint && npm run test:coverage",
     "check:tokens": "node scripts/check-tokens.mjs",
     "check:icons": "node scripts/check-icons.mjs",
     "build:icons": "node scripts/build-icons.mjs",
@@ -46,7 +48,9 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@vitejs/plugin-vue": "^6.0.8",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.6.0",
     "eslint": "^10.16.0",

@@ -26,8 +26,10 @@ const props = withDefaults(
     direction?: "left" | "right" | "up" | "down";
     icon?: IconName;
     text?: boolean;
+    /** В форме входа — submit. Остальные кнопки не отправляют форму. */
+    type?: "button" | "submit" | "reset";
   }>(),
-  { family: "primary", size: "m", direction: "left", text: true },
+  { family: "primary", size: "m", direction: "left", text: true, type: "button" },
 );
 
 // DS_Graphene, 01 Button: сеты Button_arrow_S и Button_arrow_L, размера M нет.
@@ -70,7 +72,7 @@ const textStyle = computed(() => `g-text-button-${props.size}`);
   <button
     class="g-button"
     :class="textStyle"
-    type="button"
+    :type="type"
     :data-family="family"
     :data-size="size"
     :data-state="paintedState"

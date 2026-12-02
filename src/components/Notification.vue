@@ -19,7 +19,13 @@ const lines = computed(() => props.message.split("\n"));
 </script>
 
 <template>
-  <div class="g-feedback" role="status" data-kind="notification" :data-tone="tone" :data-density="density">
+  <div
+    class="g-feedback"
+    :role="tone === 'danger' ? 'alert' : 'status'"
+    data-kind="notification"
+    :data-tone="tone"
+    :data-density="density"
+  >
     <span class="g-feedback__icon" :data-tone="tone">
       <Icon :name="icon" />
     </span>

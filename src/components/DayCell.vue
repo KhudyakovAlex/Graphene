@@ -16,6 +16,8 @@ const props = withDefaults(
   { type: "default" },
 );
 
+const emit = defineEmits<{ click: [MouseEvent] }>();
+
 const pressing = ref(false);
 const pressedLook = computed(
   () => props.preview === "pressed" || (pressing.value && !props.preview && !props.disabled),
@@ -25,6 +27,11 @@ const textClass = computed(() => (pressedLook.value ? "g-text-label-m" : "g-text
 function press(on: boolean) {
   if (props.preview || props.disabled) return;
   pressing.value = on;
+}
+
+function onClick(event: MouseEvent) {
+  if (props.disabled) return;
+  emit("click", event);
 }
 </script>
 
@@ -38,6 +45,7 @@ function press(on: boolean) {
     :data-state="disabled ? 'disabled' : undefined"
     :data-preview="preview"
     :data-weekday="weekday ? 'yes' : 'default'"
+    @click="onClick"
     @pointerdown="press(true)"
     @pointerup="press(false)"
     @pointerleave="press(false)"

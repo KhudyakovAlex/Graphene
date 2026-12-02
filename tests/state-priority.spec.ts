@@ -3,6 +3,7 @@ import { mount } from "@vue/test-utils";
 import Checkbox from "../src/components/Checkbox.vue";
 import DataListItem from "../src/components/DataListItem.vue";
 import DayCell from "../src/components/DayCell.vue";
+import HeaderScreen from "../src/components/HeaderScreen.vue";
 import HorizontalTab from "../src/components/HorizontalTab.vue";
 import LabelHeader from "../src/components/LabelHeader.vue";
 import LinkText from "../src/components/LinkText.vue";
@@ -37,6 +38,19 @@ const families: FamilyPriority[] = [
   { name: "Table row", root: '.g-table[data-kind="catalog"] tbody tr', disabled: false },
   { name: "Tree leaf", root: ".g-tree__row--leaf", disabled: false },
   { name: "Tree expander", root: ".g-tree__expander", gate: ":not(:disabled)" },
+  // Кнопка закрытия одна на Banner и Notification. Своей заливки указателя в файле нет.
+  { name: "Feedback close", root: ".g-feedback__close", pointer: false },
+  { name: "Menu toggle", root: ".g-menu-toggle__btn", live: ".g-menu-toggle__btn", disabled: false },
+  // Выход — Button. У блока пользователя своей заливки нет.
+  { name: "Menu user", root: ".g-menu-user", pointer: false },
+  { name: "Popover", root: ".g-popover", pointer: false },
+  { name: "Ctx option", root: ".g-ctx-option", pointer: false },
+  { name: "AI option", root: ".g-ai-option", pointer: false },
+  { name: "Column settings", root: ".g-colset__item", live: ".g-colset__item", disabled: false },
+  // Вкладки шапки — Label header. У кадра шапки своей заливки указателя нет.
+  { name: "Header screen", root: ".g-screen-header", pointer: false },
+  // Отправка — Button.
+  { name: "Login", root: ".g-login", pointer: false },
 ];
 
 describe("приоритет заливки", () => {
@@ -107,6 +121,19 @@ describe("disabled не принимает действие", () => {
     const toggle = mount(ToggleItem, { props: { state: "read-only", on: true } });
     await toggle.trigger("click");
     expect(toggle.emitted("update:on")).toBeUndefined();
+  });
+
+  it("вкладки HeaderScreen — это LabelHeader", () => {
+    const wrapper = mount(HeaderScreen, {
+      props: {
+        type: "more",
+        title: "Обзор",
+        tabs: [{ id: "map", label: "Карта", state: "disabled" }],
+      },
+    });
+    const tabs = wrapper.findAll("[role='tab']");
+    expect(tabs).toHaveLength(2);
+    expect(tabs[1].attributes("aria-disabled")).toBe("true");
   });
 
   it("слайдер disabled не принимает ввод", async () => {

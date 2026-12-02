@@ -126,6 +126,8 @@ function visibleCells(column: TableColumn, cell: TableCell | undefined) {
 
 function displayLabel(column: TableColumn, cell: TableCell | undefined) {
   if (cell?.kind !== "status" || displayKind(column, cell) === "hide") return undefined;
+  // Journal status is the row icon only. A label in the cell must not switch the 8px padding.
+  if (props.kind === "journal") return "false";
   return String(Boolean(cell.label));
 }
 

@@ -26,3 +26,10 @@
   justify-content: center;
   width: 100%;
 }
+/* Ошибки входа нет на доске 15 Login. Цвет — тот же color/fg/danger, что у Field Error. */
+.g-login__error {
+  margin: 0;
+  width: 100%;
+  color: var(--color-fg-danger);
+  text-align: center;
+}

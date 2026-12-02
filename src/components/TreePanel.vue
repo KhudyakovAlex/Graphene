@@ -113,7 +113,12 @@ const roving = useKeyedRoving(nodes);
 
 function toggleByKey(key: string) {
   const node = nodes.value.find((item) => item.key === key);
-  if (node) emit("toggle", node.emitKey);
+  if (node && !node.disabled) emit("toggle", node.emitKey);
+}
+
+function toggleGroup(group: TreeGroup) {
+  if (group.disabled) return;
+  emit("toggle", group.id ?? group.label);
 }
 
 function selectByKey(key: string) {
@@ -164,7 +169,7 @@ function onTreeKey(event: KeyboardEvent) {
               aria-level="1"
               :aria-labelledby="labelDomId(gIdx)"
               :aria-owns="group.open && group.items.length ? itemsDomId(gIdx) : undefined"
-              @click="emit('toggle', group.id ?? group.label)"
+              @click="toggleGroup(group)"
             >
               <Icon :name="group.open ? 'minus' : 'add'" />
             </button>

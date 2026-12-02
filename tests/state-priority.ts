@@ -27,6 +27,8 @@ export type FamilyPriority = {
   branches?: string[];
   /** false, если у семьи нет disabled: лист дерева, строка таблицы. */
   disabled?: boolean;
+  /** false, если у корня нет своей заливки указателя. Фокус, если он есть, остаётся отдельным слоем. */
+  pointer?: boolean;
 };
 
 function isFrozen(selector: string): boolean {
@@ -36,11 +38,24 @@ function isFrozen(selector: string): boolean {
 
 export function expectFillPriority(css: string, spec: FamilyPriority) {
   const own = componentRules(css, spec.root);
+  const focusOf = spec.focus ?? [":focus-visible"];
+
+  if (spec.pointer === false) {
+    const hover = own.filter((rule) => hasPseudo(rule.selector, ":hover"));
+    const pressed = own.filter((rule) => hasPseudo(rule.selector, ":active"));
+    expect(hover, `${spec.name}: своей заливки hover нет`).toHaveLength(0);
+    expect(pressed, `${spec.name}: своей заливки pressed нет`).toHaveLength(0);
+    for (const rule of own.filter((item) => focusOf.some((pseudo) => hasPseudo(item.selector, pseudo)))) {
+      expect(hasPseudo(rule.selector, ":hover"), `${spec.name} focus`).toBe(false);
+      expect(hasPseudo(rule.selector, ":active"), `${spec.name} focus`).toBe(false);
+    }
+    return;
+  }
+
   const liveMarker = spec.live ?? ":not([data-preview])";
   const live = own.filter((rule) => rule.selector.includes(liveMarker));
   const hover = live.filter((rule) => hasPseudo(rule.selector, ":hover"));
   const pressed = live.filter((rule) => hasPseudo(rule.selector, ":active"));
-  const focusOf = spec.focus ?? [":focus-visible"];
   const focus = live.filter((rule) => focusOf.some((pseudo) => hasPseudo(rule.selector, pseudo)));
 
   expect(hover.length, `${spec.name}: живой hover`).toBeGreaterThan(0);

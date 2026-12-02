@@ -63,8 +63,8 @@ import { Button, Field, DataTable, OverlayPanel, type TableColumn, type TableRow
 - `npm run build` — сборка библиотеки (`dist/index.js`, `dist/index.d.ts`, `dist/styles.css`, `dist/fonts/`, `dist/assets/icons/`).
 - `npm run typecheck` — проверка типов Vue + TypeScript (`vue-tsc --noEmit`).
 - `npm run lint` — ESLint (`vue`, TypeScript, `vuejs-accessibility`).
-- `npm run test` — Vitest в watch. `npm run test:run` — один прогон (jsdom, `@vue/test-utils`, `vitest-axe`).
-- `npm run check` — `typecheck`, `check:tokens`, `check:icons`, `lint`, `test:run`. Тот же набор запускает CI перед сборкой библиотеки и витрины.
+- `npm run test` — Vitest в watch. `npm run test:run` — один прогон (jsdom, `@vue/test-utils`, `vitest-axe`). `npm run test:coverage` — тот же прогон с порогом покрытия логики (`src/**/*.ts`, `<script>` в `src/**/*.vue`).
+- `npm run check` — `typecheck`, `check:tokens`, `check:icons`, `lint`, `test:coverage`. Тот же набор запускает CI перед сборкой библиотеки и витрины.
 - `npm run check:tokens` — сверка `src/tokens/` и `var(--*)` с выгрузкой `code.WEB` из Pixso (`.pixso-temp/variables.json`).
 - `npm run check:icons` — сверка каталога `src/assets/icons/` с `src/components/icons.ts` и экспортом `./icons/*`.
 - `npm run build:icons` — генерация SVG и `src/components/icons.ts` из `.pixso-temp/icons.json`.

@@ -122,7 +122,7 @@ function onCancel() {
           size="m"
           icon="calendar"
           :state="locked ? 'disabled' : undefined"
-          :aria-expanded="open ? 'true' : 'false'"
+          :aria-expanded="open && !locked ? 'true' : 'false'"
           aria-label="Календарь"
           @click.stop="toggle"
         />

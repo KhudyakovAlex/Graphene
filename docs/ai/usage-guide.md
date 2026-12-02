@@ -21,12 +21,12 @@
    - Действия: `Button` (`primary | secondary | text | danger | danger-ghost | icon | arrow | windows`), переходы по URL — `LinkText` (не `Button` text).
    - Ввод: `Field` (`text | text-leftlabel | textarea | select`) и `SelectMenu`; `readOnly` ≠ `disabled`.
    - Выбор и команды: `Checkbox`, `Radio`, `ToggleItem` (команда), `SwitcherItems` (секции/вид), `StatusMark` (телеметрия, не команда), `LabelS` (`hand | astro | yes | no`).
-   - Навигация и док: `HorizontalTab`, `MenuListItem`, `MenuNavItem`, `MenuMain`, `MenuPanels`, `MenuGroup`, `MenuToggle`, `MenuUser`, `MenuClock`, `MenuLayouts`.
+   - Навигация и док: `HorizontalTab`, `MenuListItem`, `MenuNavItem`, `MenuMain`, `MenuPanels`, `MenuGroup`, `MenuToggle`, `MenuUser`, `MenuClock`, `MenuLayouts`, `MenuVersion`.
    - Обратная связь: `Notification` (короткий ответ на действие), `Banner` (одно состояние страницы), `EventCard` (карточка лога с датой и временем, доска 05).
-   - Данные: `GraphTooltip`, `PropertyList`, `DataList`, затем одна `DataTable` с `kind: "matrix" | "journal" | "catalog"`. `DataGrid` — хром вокруг таблицы, не четвёртый тип.
-   - Оверлеи: `OverlayPanel` (`dialog | confirm | confirm-danger | form`, панель 452 px + scrim) и `Popover` (без scrim). `confirm-danger` закрывается только кнопками.
+   - Данные: `GraphTooltip`, `PropertyList`, `PropertyRow`, `DataList`, `DataListItem`, `ColumnSettings`, затем одна `DataTable` с `kind: "matrix" | "journal" | "catalog"`. `DataGrid` — хром вокруг таблицы, не четвёртый тип.
+   - Оверлеи: `OverlayPanel` (`dialog | confirm | confirm-danger | form`, панель 452 px + scrim), `Popover` (без scrim; событие `close` по Esc и клику вне, после снятия фокус возвращается на якорь), `CtxOption`, `AiOptionMenu`. `confirm-danger` закрывается только кнопками.
    - Карта: `Marker` (`warning | danger | info` × положение карточки). Кадр мастера 355×136: пин 28 внутри кадра, карточка 272, строка 36 и `Button` windows M. Как собирать кадр — `docs/marker-code-contract.md`. Экран карты, карточка шкафа и лампы — доска Domain, не пакет.
-   - Управление: `Slider`, `Divider`, `DatePicker`, `CalendarCard`, `DayCell`, `TreePanel`, `AppShell`, `LoginForm`.
+   - Управление: `Slider`, `Divider`, `DatePicker`, `CalendarCard`, `Month`, `DayCell`, `TreePanel`, `AppShell`, `HeaderScreen`, `LabelHeader`, `LoginForm`.
 
 4. **Состояние и витрина.**
    - `state` — данные: `disabled`, `loading`, `read-only`, `error`, `selected`, `active` (текущий пункт). Указатель (`hover`, `focus`, `pressed`) берётся из CSS.

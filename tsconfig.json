@@ -12,5 +12,5 @@
     "types": []
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "tests/**/*.ts", "tests/**/*.d.ts", "vitest.config.ts"],
-  "exclude": ["node_modules", "dist", "examples", "OLD_VERSION"]
+  "exclude": ["node_modules", "dist", "examples", "OLD_VERSION", "tests/visual", "playwright.config.ts"]
 }

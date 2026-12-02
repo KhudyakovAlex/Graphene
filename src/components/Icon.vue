@@ -2,8 +2,14 @@
 import { computed } from "vue";
 import { resolveIcon, type IconName, type IconPath } from "./icons";
 
-const props = defineProps<{ name: IconName }>();
+const props = defineProps<{
+  name: IconName;
+  /** Доступное имя. Пустое имя оставляет иконку декоративной. */
+  label?: string;
+}>();
 const glyph = computed(() => resolveIcon(props.name));
+const accessibleName = computed(() => props.label?.trim() ?? "");
+const named = computed(() => accessibleName.value.length > 0);
 
 function pathD(path: IconPath) {
   return typeof path === "string" ? path : path.d;
@@ -17,7 +23,9 @@ const d = computed(() => glyph.value.paths.map(pathD).join(" "));
     class="g-icon"
     :class="{ 'g-icon--spin': name === 'spinner', 'g-icon--color': glyph.layers }"
     :viewBox="`0 0 ${glyph.w} ${glyph.h}`"
-    aria-hidden="true"
+    :role="named ? 'img' : undefined"
+    :aria-label="named ? accessibleName : undefined"
+    :aria-hidden="named ? undefined : 'true'"
   >
     <template v-if="glyph.layers">
       <template v-for="(layer, index) in glyph.layers" :key="index">

@@ -14,6 +14,8 @@ export type MenuNavEntry = {
   label: string;
   icon?: IconName;
   state?: "disabled";
+  /** Текущий экран дока. Родитель держит его сам: клик только шлёт select. */
+  current?: boolean;
   preview?: "default" | "hover" | "focus" | "pressed";
 };
 
@@ -79,6 +81,7 @@ const emit = defineEmits<{
           :icon="item.icon"
           :density="density"
           :state="item.state"
+          :current="item.current"
           :preview="item.preview"
           @click="emit('select', item.id)"
         />

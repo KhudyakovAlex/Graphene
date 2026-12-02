@@ -8,6 +8,8 @@ const props = withDefaults(
     icon?: IconName;
     density?: "expanded" | "collapsed";
     state?: "disabled";
+    /** Текущий экран. Не заливка: Pressed виден, только пока пункт зажат. */
+    current?: boolean;
     preview?: "default" | "hover" | "focus" | "pressed";
   }>(),
   { density: "expanded", icon: "map" },
@@ -29,6 +31,7 @@ function activate() {
     :data-preview="preview"
     :disabled="state === 'disabled'"
     :aria-label="density === 'collapsed' ? label : undefined"
+    :aria-current="current ? 'page' : undefined"
     @click="activate"
   >
     <Icon :name="icon" />

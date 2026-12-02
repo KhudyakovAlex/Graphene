@@ -101,7 +101,7 @@ Field: копировать можно, править нельзя. Selection: 
 | Checkbox | независимо. Не подменять Radio |
 | Indeterminate | родитель в таблице / группе, не вариант `Checkbox 20` |
 | Радиус | Квадрат Checkbox — `radius/control` (2 px) на всех State. Кадр 20×20 без радиуса |
-| Focus | Checkbox: обводка **2 px** inside на квадрате 16. `Radio-button_24`: **2 px** outside на овале 20, кольцо занимает inset 2 px кадра 24. Radio-button_16 checked / Toggle / Switcher: **2 px** outside, зазор **1 px** до компонента |
+| Focus | Кольцо `color/border/focus` (blue/400), обводка **2 px** снаружи, вплотную к фигуре. Стоит вместе с Default и Hover. Checkbox — квадрат 16 в кадре 20. Radio-button_16 — овал 14, Checked и Unchecked одинаковые. `Radio-button_24` — овал 20, кольцо занимает inset 2 px кадра 24. Toggle выключенный и Switcher — снаружи кадра, без зазора. Toggle включённый — зазор **1 px** |
 | Default / Hover | обводка `color/border/default`. Hover — заливка `color/bg/surface-hover` на квадрате / овале |
 | Disabled | без `node.opacity`. Обводка `color/border/subtle`, метка `color/fg/disabled` |
 | Read-only | колодец `color/bg/disabled`, обводка `color/border/default`, метка `color/fg/tertiary` |

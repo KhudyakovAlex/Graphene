@@ -33,15 +33,19 @@
 }
 /* 12px: DS_Graphene, 03 Selection, Checkbox — Icon/Check 12; в шкале size/icon нет 12. */
 .g-check .g-icon { width: 12px; height: 12px; }
-.g-check:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not([aria-readonly="true"]) .g-check__box,
+/* Живой hover не задаёт box-shadow: :not([aria-readonly]) специфичнее focus и заменил бы кольцо на inset 1px. */
+.g-check:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):hover:not(:disabled):not([aria-readonly="true"]) .g-check__box {
+  background: var(--color-bg-surface-hover);
+}
 .g-check[data-preview="hover"] .g-check__box {
   background: var(--color-bg-surface-hover);
   box-shadow: inset 0 0 0 1px var(--color-border-default);
 }
+/* Checkbox_20 Focus: квадрат 16 в кадре 20, обводка 2px снаружи квадрата. */
 .g-check:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled) .g-check__box,
 .g-check[data-preview="focus"] .g-check__box {
   background: transparent;
-  box-shadow: inset 0 0 0 var(--size-focus) var(--color-border-focus);
+  box-shadow: 0 0 0 var(--size-focus) var(--color-border-focus);
 }
 .g-check:disabled,
 .g-check[data-state="disabled"] {
@@ -94,19 +98,11 @@
 .g-radio[data-size="16"][data-preview="hover"]::before {
   background: var(--color-bg-surface-hover);
 }
+/* Radio-button_16 Focus: овал 14, обводка 2px снаружи. Checked и Unchecked одинаковые. */
 .g-radio[data-size="16"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled)::before,
 .g-radio[data-size="16"][data-preview="focus"]::before {
   background: transparent;
-  box-shadow: inset 0 0 0 1px var(--color-border-focus);
-}
-.g-radio[data-size="16"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled)[data-selected="true"],
-.g-radio[data-size="16"][data-preview="focus"][data-selected="true"] {
-  outline: var(--size-focus) solid var(--color-border-focus);
-  outline-offset: 1px;
-}
-.g-radio[data-size="16"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled)[data-selected="true"]::before,
-.g-radio[data-size="16"][data-preview="focus"][data-selected="true"]::before {
-  box-shadow: none;
+  box-shadow: 0 0 0 var(--size-focus) var(--color-border-focus);
 }
 .g-radio[data-size="16"]:disabled::before,
 .g-radio[data-size="16"][data-state="disabled"]::before {
@@ -212,16 +208,20 @@
 .g-toggle[data-on="true"][data-preview="focus"] .g-toggle__knob {
   color: var(--color-fg-primary);
 }
+/* Toggle_item Focus: обводка 2px снаружи кадра. У включённого зазор 1 даёт inset _bg, у выключенного заливки нет. */
 .g-toggle:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
 .g-toggle[data-preview="focus"] {
   outline: var(--size-focus) solid var(--color-border-focus);
-  outline-offset: 1px;
+  outline-offset: 0;
   box-shadow: none;
 }
 .g-toggle:not([data-on="true"]):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
 .g-toggle:not([data-on="true"])[data-preview="focus"] { background: transparent; }
 .g-toggle[data-on="true"]:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
-.g-toggle[data-on="true"][data-preview="focus"] { background: var(--color-status-success); }
+.g-toggle[data-on="true"][data-preview="focus"] {
+  background: var(--color-status-success);
+  outline-offset: 1px;
+}
 .g-toggle:disabled,
 .g-toggle[data-state="disabled"] {
   pointer-events: none;
@@ -281,10 +281,11 @@
   background: var(--color-bg-surface-hover);
   color: var(--color-fg-primary);
 }
+/* Switcher_items Focus: обводка 2px снаружи кадра, вплотную к заливке. */
 .g-switcher:not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
 .g-switcher[data-preview="focus"] {
   outline: var(--size-focus) solid var(--color-border-focus);
-  outline-offset: 1px;
+  outline-offset: 0;
 }
 .g-switcher:not([data-selected="true"]):not([data-preview]):not([data-state="disabled"]):not([data-state="loading"]):not([data-state="read-only"]):focus-visible:not(:disabled),
 .g-switcher:not([data-selected="true"])[data-preview="focus"] {

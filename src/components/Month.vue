@@ -2,7 +2,7 @@
 import { computed, nextTick, ref, watch } from "vue";
 import Button from "./Button.vue";
 import DayCell from "./DayCell.vue";
-import { MONTHS, WEEKDAYS, dayTime, monthCells, yearWindow } from "./calendar-date";
+import { MONTHS, WEEKDAYS, dayTime, formatDate, monthCells, yearWindow } from "./calendar-date";
 import { useKeyedRoving, type RovingEntry } from "./roving-tabindex";
 
 export type MonthView = "days" | "years";
@@ -154,7 +154,7 @@ function visual(date: Date) {
   const isEnd = end != null && time === end && end !== start;
   const isSelected = selected != null && time === selected && start == null;
   const preview = isStart || isEnd || isSelected ? "pressed" : undefined;
-  return { type, preview, weekday, label: String(date.getDate()) } as const;
+  return { type, preview, weekday, label: String(date.getDate()), ariaLabel: formatDate(date) } as const;
 }
 </script>
 
@@ -200,6 +200,7 @@ function visual(date: Date) {
               :weekday="cell.weekday"
               :tabindex="roving.tabindex(dayToken(cell.date))"
               role="gridcell"
+              :aria-label="cell.ariaLabel"
               :aria-selected="cell.preview === 'pressed' ? 'true' : 'false'"
               :aria-current="cell.type === 'today' ? 'date' : undefined"
               :aria-rowindex="rowIndex + 1"

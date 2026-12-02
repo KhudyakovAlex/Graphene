@@ -232,6 +232,7 @@
     color: Highlight;
     border-color: Highlight;
   }
+  .g-login__error { color: Highlight; }
   .g-divider,
   .g-popover__divider,
   .g-prop__line,

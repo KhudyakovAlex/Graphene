@@ -102,8 +102,9 @@ button.g-field__box:disabled { opacity: 1; }
 .g-field:not([data-preview]):not([data-state="disabled"]):not([data-state="read-only"]):not([data-state="error"]):focus-within .g-field__box {
   background: transparent;
   box-shadow: none;
+  /* Text_input_L Focus: stroke 2px снаружи кадра Field, _bg с отступом 1. Зазор — этот inset. */
   outline: var(--size-focus) solid var(--color-border-focus);
-  outline-offset: 1px;
+  outline-offset: 0;
 }
 .g-field[data-preview="focus"] .g-field__box::before,
 .g-field[data-state="error"][data-preview="focus"] .g-field__box::before,

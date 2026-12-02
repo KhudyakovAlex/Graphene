@@ -83,6 +83,15 @@ function pickOption(label: string) {
   nextTick(() => boxEl.value?.focus());
 }
 
+function onValueInput(event: Event) {
+  const control = event.target as HTMLInputElement | HTMLTextAreaElement;
+  if (locked.value) {
+    control.value = props.modelValue;
+    return;
+  }
+  emit("update:modelValue", control.value);
+}
+
 function onBoxKey(event: KeyboardEvent) {
   if (props.kind !== "select" || locked.value) return;
   if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
@@ -177,7 +186,7 @@ onUnmounted(() => document.removeEventListener("pointerdown", onDocPointerDown, 
           :aria-describedby="describedBy"
           :aria-labelledby="labelId"
           :aria-required="ariaRequired"
-          @input="emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
+          @input="onValueInput"
         />
         <input
           v-else
@@ -191,7 +200,7 @@ onUnmounted(() => document.removeEventListener("pointerdown", onDocPointerDown, 
           :aria-describedby="describedBy"
           :aria-labelledby="labelId"
           :aria-required="ariaRequired"
-          @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
+          @input="onValueInput"
         />
         <slot name="trailing">
           <span v-if="icon" class="g-field__caret" aria-hidden="true">
