@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -22,6 +22,28 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+
+      - name: Record the next version
+        if: github.event_name == 'push' && !startsWith(github.event.head_commit.message || '', 'Bump version to ')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git rebase origin/main
+          message=$(git log -1 --format=%s)
+          case "$message" in
+            "Bump version to "*)
+              echo "Version already recorded: $message"
+              exit 0
+              ;;
+          esac
+          next=$(node scripts/bump-version.mjs)
+          git add VERSION package.json package-lock.json
+          git commit -m "Bump version to $next"
+          git push origin HEAD:main
 
       - name: Set up Node.js
         uses: actions/setup-node@v5

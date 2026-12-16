@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
 import logoUrl from "./assets/graphene-logo.svg";
+import kitVersionFile from "../../VERSION?raw";
 import Button from "../../src/components/Button.vue";
 import Field from "../../src/components/Field.vue";
 import SelectMenu from "../../src/components/SelectMenu.vue";
@@ -59,6 +60,7 @@ type FieldKind = "text" | "text-leftlabel" | "textarea" | "select";
 type SelectionState = "default" | "hover" | "focus" | "disabled" | "read-only";
 type SwitcherState = "default" | "hover" | "focus" | "disabled";
 
+const kitVersion = kitVersionFile.trim();
 const theme = ref<"light" | "dark">("dark");
 const route = ref(window.location.hash || "#home");
 const liveField = ref<Record<string, string>>({});
@@ -819,6 +821,7 @@ const shellWidths = [1920, 1440, 1280] as const;
           <img class="home__logo" :src="logoUrl" alt="">
           <div>
             <h1 class="g-text-display-l">Graphene</h1>
+            <p class="home__version g-text-label-l">Версия {{ kitVersion }}</p>
             <p class="home__text g-text-body-l">Витрина по страницам файла. На главной только уже открытые семьи.</p>
           </div>
         </div>
@@ -1944,6 +1947,7 @@ body { margin: 0; }
   align-items: center;
 }
 .home__logo { width: 180px; height: auto; }
+.home__version { margin: var(--space-8) 0 0; color: var(--color-fg-tertiary); }
 .home__text { margin: var(--space-16) 0 0; color: var(--color-fg-secondary); }
 .home__catalog {
   display: grid;
