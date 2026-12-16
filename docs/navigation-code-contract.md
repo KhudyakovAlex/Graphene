@@ -42,7 +42,7 @@
 | `Horizontal_tabs` | Default · Hover · Disabled | Focus |
 | `Menu_list_item_L` · `_M` · `_S` | Default | Hover · Focus · Disabled · Active |
 | `Menu_nav_item` | — | все State, обе Density |
-| `Select_menu_L` · `_M` · `_S` | пункт Default | рамка меню; пункты Hover · Active · Disabled. Обводка рамки 1 px `color/border/subtle` снаружи коробки. Ширина коробки — поле Select той же буквы: L 280, M 179, S 120 |
+| `Select_menu_L` · `_M` · `_S` | пункт Default | рамка меню; пункты Hover · Active · Disabled. Обводка рамки 1 px `color/border/subtle` снаружи коробки. Ширина коробки — поле Select той же буквы: L 280, M 180, S 120 |
 | `Menu_toggle` | — | обе кнопки `Button_icon_M` |
 
 ## Числа без шкалы

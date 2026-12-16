@@ -44,6 +44,10 @@
 
   .g-field__box {
     background-color: Field;
+    border: 1px solid ButtonText;
+  }
+  .g-field[data-kind="screen-name"] .g-field__box {
+    border: 0;
     border-bottom: 1px solid ButtonText;
   }
   .g-field__control,
@@ -57,9 +61,9 @@
   .g-field__required { color: Highlight; }
   .g-field[data-state="error"] .g-field__box,
   .g-field[data-state="error"][data-preview="focus"] .g-field__box,
-  .g-field[data-state="error"]:not([data-preview]):focus-within .g-field__box { border-bottom-color: Highlight; }
+  .g-field[data-state="error"]:not([data-preview]):focus-within .g-field__box { border-color: Highlight; }
   .g-field[data-state="disabled"] .g-field__box,
-  .g-field[data-state="read-only"] .g-field__box { border-bottom-color: GrayText; }
+  .g-field[data-state="read-only"] .g-field__box { border-color: GrayText; }
   .g-field[data-state="disabled"] :is(.g-field__label, .g-field__control, .g-field__area),
   .g-field[data-state="read-only"] :is(.g-field__label, .g-field__control, .g-field__area) { color: GrayText; }
 

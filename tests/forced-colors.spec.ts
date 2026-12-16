@@ -107,7 +107,7 @@ describe("forced-colors", () => {
     declares(forcedRules, ".g-button", "border", "1px solid ButtonText");
     declares(forcedRules, ".g-check__box", "border", "1px solid ButtonText");
     declares(forcedRules, ".g-radio::before", "border", "1px solid ButtonText");
-    declares(forcedRules, ".g-field__box", "border-bottom", "1px solid ButtonText");
+    declares(forcedRules, ".g-field__box", "border", "1px solid ButtonText");
     declares(forcedRules, ".g-panel", "border", "1px solid CanvasText");
     declares(forcedRules, ".g-slider__thumb", "background-color", "ButtonText");
     declares(forcedRules, ".g-divider", "background-color", "CanvasText");

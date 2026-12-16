@@ -68,38 +68,38 @@ BOOLEAN `Icon` по умолчанию выкл. В коде `icon?: IconName` �
 
 | Сет | Компонент | Подпись | Поле |
 |---|---|---|---|
-| `Text_input_L`, `Select_L` | 280 × 58 | 24, низ 8 | 280 × 34, поля 8 / 4 / 8 / 8 |
-| `Text_input_M`, `Select_M` | 179 × 44 | 20, низ 4 | 179 × 24, поля 8 / 4 / 8 / 8 |
-| `Text_input_S`, `Select_S` | 120 × 40 | 20, низ 4 | 120 × 20, поля 8 / 4 / 2 / 2 |
+| `Text_input_L`, `Select_L` | 280 × 64 | 24, низ 8 | 280 × 40, поля 8 / 4 / 8 / 8 |
+| `Text_input_M`, `Select_M` | 180 × 52 | 20, низ 4 | 180 × 32, поля 8 / 4 / 8 / 8 |
+| `Text_input_S`, `Select_S` | 120 × 44 | 20, низ 4 | 120 × 24, поля 8 / 4 / 2 / 2 |
 | `Textarea_L` | 280 × 120 | 24, низ 8 | 280 × 96, поля 8 |
-| `Textarea_M` | 179 × 92 | 20, низ 4 | 179 × 72, поля 8 |
+| `Textarea_M` | 180 × 92 | 20, низ 4 | 180 × 72, поля 8 |
 | `Textarea_S` | 120 × 68 | 20, низ 4 | 120 × 48, поля 8 |
-| `Text_input_leftlabel_L` | 280 × 32, шаг 8 | слева, обжимка | 241 × 32, поля 8 / 4 / 8 / 8 |
-| `Text_input_leftlabel_M` | 180 × 24, шаг 8 | слева, обжимка | 146 × 24, поля 8 / 4 / 4 / 4 |
-| `Text_input_leftlabel_S` | 120 × 20, шаг 8 | слева, обжимка | 86 × 20, поля 4 / 4 / 2 / 2 |
-| `Text_input_screen_name` | 119 × 25, поля 8 / 8 / 4 / 4 | нет | само тело |
+| `Text_input_leftlabel_L` | 280 × 40, шаг 8 | слева, обжимка | 240 × 40, поля 8 / 4 / 8 / 8 |
+| `Text_input_leftlabel_M` | 180 × 32, шаг 8 | слева, обжимка | 144 × 32, поля 4 / 4 / 4 / 8 |
+| `Text_input_leftlabel_S` | 120 × 24, шаг 8 | слева, обжимка | 84 × 24, поля 2 / 4 / 2 / 4 |
+| `Text_input_screen_name` | 120 × 25, поля 8 / 8 / 4 / 4 | нет | само тело |
 
 У left label компонент горизонтальный, шаг 8. `Label margin` обжат по тексту и по высоте равен полю, текст подписи по центру; шаг до `*` 2 px. `Field` и `Helper text margin` стоят в одном вертикальном автолейауте `Field column`, поэтому helper совпадает с левым и правым краем поля и при включённом Required. Helper высотой 17, по умолчанию скрыт и в высоту компонента не входит.
 
 ### Заливка `Text_input`
 
-Снято с кадра D2C, вариант Default и остальные состояния того же сета. Обводка покоя — только нижний край, не контур вокруг поля. Подпись: блок `Label margin` 24 px, нижнее поле 8 px, шаг до `*` 2 px. Поле 34 px, внутренние поля 8 / 4 / 8 / 8.
+Снято с кадра `Field`, вариант Default и остальные состояния того же сета. Обводка покоя — 1 px внутри со всех сторон. Подпись: блок `Label margin` 24 px, нижнее поле 8 px, шаг до `*` 2 px. Поле 40 px, внутренние поля 8 / 4 / 8 / 8.
 
 | State | Поле | Обводка | Подпись | Текст |
 |---|---|---|---|---|
-| Default | `color/bg/sunken` | низ 1 px `color/border/control` | `color/fg/tertiary` | placeholder `color/fg/placeholder`, значение `color/fg/primary` |
-| Hover | `color/bg/surface-hover` | низ 1 px `color/border/control` | tertiary | как Default |
+| Default | `color/bg/sunken` | 1 px внутри `color/border/default` | `color/fg/tertiary` | placeholder `color/fg/placeholder`, значение `color/fg/primary` |
+| Hover | `color/bg/surface-hover` | 1 px внутри `color/border/control` | tertiary | как Default |
 | Focus | `color/bg/sunken`, отступ 1 px от края | 2 px outside, зазор 1 px `color/border/focus` | tertiary | как Default |
-| Error | `color/bg/danger-subtle` | низ 1 px `color/border/danger` | tertiary | пустое поле `color/fg/danger`, значение `color/fg/primary` |
+| Error | `color/bg/danger-subtle` | 1 px внутри `color/border/danger` | tertiary | пустое поле `color/fg/danger`, значение `color/fg/primary` |
 | Error-Focus | `color/bg/danger-subtle`, отступ 1 px | 2 px outside, зазор 1 px `color/border/focus` | tertiary | как Error |
-| Disabled | `color/bg/disabled` | низ 1 px `color/border/subtle` | `color/fg/disabled` | `color/fg/disabled` |
-| Read-only | `color/bg/disabled` | низ 1 px `color/border/control` | tertiary | placeholder как Default, значение `color/fg/primary` |
+| Disabled | `color/bg/disabled` | 1 px внутри `color/border/subtle` | `color/fg/disabled` | `color/fg/disabled` |
+| Read-only | `color/bg/disabled` | 1 px внутри `color/border/control` | tertiary | placeholder как Default, значение `color/fg/primary` |
 
-`Label text` обжат по глифам, шаг до `*` 2 px. `*` у L — `label/M`, у M и S — `label/S`, цвет `color/fg/danger`. Низ Default, Hover и Read-only — `color/border/control`: на заливке поля `border/subtle` и `border/default` ниже 3:1. Disabled остаётся `border/subtle`. То же кольцо Focus у M, S, Textarea и left label. Поля M: подпись 20 px с нижним полем 4 px, поле 24 px, внутренние 8 / 4 / 8 / 8. Поля S: подпись 20 px с нижним полем 4 px, поле 20 px, внутренние 8 / 4 / 2 / 2. Textarea: поля 8 px со всех сторон, текст сверху.
+`Label text` обжат по глифам, шаг до `*` 2 px. `*` у L — `label/M`, у M и S — `label/S`, цвет `color/fg/danger`. Default — `color/border/default`: линия не главный элемент. Hover и Read-only — `color/border/control`. Error — `color/border/danger`. Disabled — `color/border/subtle`. То же кольцо Focus у M, S, Textarea и left label. Поля M: подпись 20 px с нижним полем 4 px, поле 32 px, внутренние 8 / 4 / 8 / 8. Поля S: подпись 20 px с нижним полем 4 px, поле 24 px, внутренние 8 / 4 / 2 / 2. Каретка S — `Button_icon_S` 12 px, глиф 10, поле кнопки 1 px. Textarea: поля 8 px со всех сторон, текст сверху. Высота textarea 96 / 72 / 48.
 
 `Text_input_screen_name` без заливки. Пустой Default — текст `color/fg/secondary`. Заполненный Default и Read-only — нижняя линия `color/border/control`. Hover — `color/bg/surface-hover`. Focus и Error-Focus — кольцо 2 px снаружи, зазор 1 px.
 
-`Select_menu_L` · `_M` · `_S` — ширина коробки равна полю Select той же буквы: L 280 (`Select_L`), M 179 (`Select_M`), S 120 (`Select_S`). Заливка `color/bg/surface`, обводка 1 px `color/border/subtle` снаружи коробки (`box-shadow: 0 0 0 1px`). Линия выступает на 1 px и не входит в ширину. Отступ 4, шаг 4. Строка L 32 px, M и S 24 px: выбранная `color/bg/selected` и `Icon/check`, hover `color/bg/surface-hover`, disabled `color/bg/disabled` и `color/fg/disabled`. Заливка строки обводку не закрывает.
+`Select_menu_L` · `_M` · `_S` — ширина коробки равна полю Select той же буквы: L 280 (`Select_L`), M 180 (`Select_M`), S 120 (`Select_S`). Заливка `color/bg/surface`, обводка 1 px `color/border/subtle` снаружи коробки (`box-shadow: 0 0 0 1px`). Линия выступает на 1 px и не входит в ширину. Отступ 4, шаг 4. Строка L 32 px, M и S 24 px: выбранная `color/bg/selected` и `Icon/check`, hover `color/bg/surface-hover`, disabled `color/bg/disabled` и `color/fg/disabled`. Заливка строки обводку не закрывает.
 
 ### Доска и компонент
 

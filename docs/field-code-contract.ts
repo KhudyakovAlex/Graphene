@@ -39,13 +39,13 @@ export type FieldProps = {
 };
 
 /** Text_input_L и Select_L с подписью, helper выключен. */
-export const FIELD_L_HEIGHT = 58;
+export const FIELD_L_HEIGHT = 64;
 
 /** Text_input_M и Select_M с подписью, helper выключен. */
-export const FIELD_M_HEIGHT = 44;
+export const FIELD_M_HEIGHT = 52;
 
 /** Text_input_S и Select_S с подписью, helper выключен. */
-export const FIELD_S_HEIGHT = 40;
+export const FIELD_S_HEIGHT = 44;
 
 /** Высота поля Textarea без блока подписи. */
 export const FIELD_TEXTAREA_L_HEIGHT = 96;
@@ -54,14 +54,14 @@ export const FIELD_TEXTAREA_S_HEIGHT = 48;
 
 /** Text_input_leftlabel, helper выключен. Ширина поля — остаток после подписи и шага 8. */
 export const FIELD_LEFTLABEL_L_WIDTH = 280;
-export const FIELD_LEFTLABEL_L_HEIGHT = 32;
+export const FIELD_LEFTLABEL_L_HEIGHT = 40;
 export const FIELD_LEFTLABEL_M_WIDTH = 180;
-export const FIELD_LEFTLABEL_M_HEIGHT = 24;
+export const FIELD_LEFTLABEL_M_HEIGHT = 32;
 export const FIELD_LEFTLABEL_S_WIDTH = 120;
-export const FIELD_LEFTLABEL_S_HEIGHT = 20;
+export const FIELD_LEFTLABEL_S_HEIGHT = 24;
 
 /** Text_input_screen_name. */
-export const FIELD_SCREEN_NAME_WIDTH = 119;
+export const FIELD_SCREEN_NAME_WIDTH = 120;
 export const FIELD_SCREEN_NAME_HEIGHT = 25;
 
 export function fieldSetName(kind: FieldKind, size: FieldSize = "m"): string {

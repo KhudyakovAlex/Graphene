@@ -1,12 +1,12 @@
-/* DS_Graphene, 02 Field. Ширины 280 / 179 / 120 и 180 нет в core.scale. */
+/* DS_Graphene, 02 Field. Ширины 280 / 180 / 120 нет в core.scale. */
 .g-field { display: flex; flex-direction: column; width: 280px; }
 .g-field[data-size="l"] { width: 280px; }
-.g-field[data-size="m"] { width: 179px; }
+.g-field[data-size="m"] { width: 180px; }
 .g-field[data-size="s"] { width: 120px; }
 .g-field[data-kind="text-leftlabel"] { flex-direction: row; align-items: flex-start; gap: var(--space-8); width: 280px; }
 .g-field[data-kind="text-leftlabel"][data-size="m"] { width: 180px; }
 .g-field[data-kind="text-leftlabel"][data-size="s"] { width: 120px; }
-.g-field[data-kind="screen-name"] { width: 119px; }
+.g-field[data-kind="screen-name"] { width: 120px; }
 .g-field__column { display: flex; flex-direction: column; min-width: 0; width: 100%; }
 .g-field[data-kind="text-leftlabel"] .g-field__column { flex: 1; width: auto; }
 .g-field__label {
@@ -24,9 +24,9 @@
 .g-field__label-text { flex: none; white-space: nowrap; }
 .g-field[data-size="m"] .g-field__label,
 .g-field[data-size="s"] .g-field__label { height: var(--space-20); padding: 0 0 var(--space-4); }
-.g-field[data-kind="text-leftlabel"] .g-field__label { height: var(--size-control-md); flex: none; padding: 0; }
-.g-field[data-kind="text-leftlabel"][data-size="m"] .g-field__label { height: var(--space-24); }
-.g-field[data-kind="text-leftlabel"][data-size="s"] .g-field__label { height: var(--space-20); }
+.g-field[data-kind="text-leftlabel"] .g-field__label { height: var(--space-40); flex: none; padding: 0; }
+.g-field[data-kind="text-leftlabel"][data-size="m"] .g-field__label { height: var(--space-32); }
+.g-field[data-kind="text-leftlabel"][data-size="s"] .g-field__label { height: var(--space-24); }
 .g-field__required { color: var(--color-fg-danger); }
 /* DS_Graphene, 02 Field: кадр Field и Text_input_screen_name — radius/control. Внутренний _bg фокуса без радиуса. */
 .g-field__box {
@@ -35,20 +35,20 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  height: 34px; /* 02 Field, Text_input_L / Select_L, кадр Field */
+  height: var(--space-40); /* 02 Field, Text_input_L / Select_L, кадр Field */
   padding: var(--space-8) var(--space-4) var(--space-8) var(--space-8);
   background: var(--color-bg-sunken);
-  box-shadow: inset 0 -1px 0 var(--color-border-control);
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
 }
 .g-field__box > * { position: relative; z-index: 1; }
-.g-field[data-size="m"] .g-field__box { height: var(--space-24); }
-.g-field[data-size="s"] .g-field__box { height: var(--space-20); padding: var(--space-2) var(--space-4) var(--space-2) var(--space-8); }
+.g-field[data-size="m"] .g-field__box { height: var(--space-32); }
+.g-field[data-size="s"] .g-field__box { height: var(--space-24); padding: var(--space-2) var(--space-4) var(--space-2) var(--space-8); }
 .g-field[data-kind="textarea"] .g-field__box { height: 96px; align-items: flex-start; padding: var(--space-8); } /* 02 Field, Textarea_L */
 .g-field[data-kind="textarea"][data-size="m"] .g-field__box { height: 72px; } /* 02 Field, Textarea_M */
 .g-field[data-kind="textarea"][data-size="s"] .g-field__box { height: var(--space-48); }
-.g-field[data-kind="text-leftlabel"] .g-field__box { height: var(--size-control-md); }
-.g-field[data-kind="text-leftlabel"][data-size="m"] .g-field__box { height: var(--space-24); padding: var(--space-4) var(--space-4) var(--space-4) var(--space-8); }
-.g-field[data-kind="text-leftlabel"][data-size="s"] .g-field__box { height: var(--space-20); padding: var(--space-2) var(--space-4); }
+.g-field[data-kind="text-leftlabel"] .g-field__box { height: var(--space-40); }
+.g-field[data-kind="text-leftlabel"][data-size="m"] .g-field__box { height: var(--space-32); padding: var(--space-4) var(--space-4) var(--space-4) var(--space-8); }
+.g-field[data-kind="text-leftlabel"][data-size="s"] .g-field__box { height: var(--space-24); padding: var(--space-2) var(--space-4); }
 /* DS_Graphene, 02 Field: каретка — INSTANCE Button_icon_M, глиф 12. */
 .g-field__caret {
   box-sizing: border-box;
@@ -61,7 +61,7 @@
   color: var(--color-fg-secondary);
 }
 .g-field__caret .g-icon { width: 12px; height: 12px; }
-.g-field[data-size="s"] .g-field__caret { width: var(--size-icon-sm); height: var(--size-icon-sm); padding: 3px; } /* 02 Field, Button_icon_S */
+.g-field[data-size="s"] .g-field__caret { width: var(--space-12); height: var(--space-12); padding: 1px; } /* 02 Field, Button_icon_S */
 .g-field[data-size="s"] .g-field__caret .g-icon { width: 10px; height: 10px; } /* 02 Field, глиф Button_icon_S */
 .g-field[data-state="disabled"] .g-field__caret { color: var(--color-fg-disabled); }
 .g-field__control, .g-field__area {
@@ -95,7 +95,7 @@ button.g-field__box:disabled { opacity: 1; }
 /* DS_Graphene, 02 Field: Helper text margin, padding 4 0 0 0. */
 .g-field__helper { padding-top: var(--space-4); color: var(--color-fg-tertiary); white-space: nowrap; }
 .g-field[data-preview="hover"] .g-field__box,
-.g-field:not([data-preview]):not([data-state="disabled"]):not([data-state="read-only"]):not([data-state="error"]):hover .g-field__box { background: var(--color-bg-surface-hover); box-shadow: inset 0 -1px 0 var(--color-border-control); }
+.g-field:not([data-preview]):not([data-state="disabled"]):not([data-state="read-only"]):not([data-state="error"]):hover .g-field__box { background: var(--color-bg-surface-hover); box-shadow: inset 0 0 0 1px var(--color-border-control); }
 .g-field[data-preview="focus"] .g-field__box,
 .g-field[data-state="error"][data-preview="focus"] .g-field__box,
 .g-field[data-state="error"]:not([data-preview]):focus-within .g-field__box,
@@ -119,11 +119,11 @@ button.g-field__box:disabled { opacity: 1; }
 .g-field:not([data-preview]):not([data-state="disabled"]):not([data-state="read-only"]):not([data-state="error"]):focus-within .g-field__box::before { background: var(--color-bg-sunken); }
 .g-field[data-state="error"][data-preview="focus"] .g-field__box::before,
 .g-field[data-state="error"]:not([data-preview]):focus-within .g-field__box::before { background: var(--color-bg-danger-subtle); }
-.g-field[data-state="error"] .g-field__box { background: var(--color-bg-danger-subtle); box-shadow: inset 0 -1px 0 var(--color-border-danger); }
+.g-field[data-state="error"] .g-field__box { background: var(--color-bg-danger-subtle); box-shadow: inset 0 0 0 1px var(--color-border-danger); }
 .g-field[data-state="disabled"] .g-field__box,
 .g-field[data-state="read-only"] .g-field__box { background: var(--color-bg-disabled); }
-.g-field[data-state="disabled"] .g-field__box { box-shadow: inset 0 -1px 0 var(--color-border-subtle); }
-.g-field[data-state="read-only"] .g-field__box { box-shadow: inset 0 -1px 0 var(--color-border-control); }
+.g-field[data-state="disabled"] .g-field__box { box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+.g-field[data-state="read-only"] .g-field__box { box-shadow: inset 0 0 0 1px var(--color-border-control); }
 .g-field[data-state="disabled"] .g-field__box { color: var(--color-fg-disabled); }
 .g-field[data-state="disabled"] .g-field__label,
 .g-field[data-state="disabled"] .g-field__control,

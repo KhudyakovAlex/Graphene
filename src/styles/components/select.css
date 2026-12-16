@@ -1,4 +1,4 @@
-/* DS_Graphene, 04 Navigation / Select_menu_L · _M · _S. Ширина коробки — как поле Select той же буквы: L 280, M 179, S 120. Обводка снаружи: заливка пункта её не закрывает. */
+/* DS_Graphene, 04 Navigation / Select_menu_L · _M · _S. Ширина коробки — как поле Select той же буквы: L 280, M 180, S 120. Обводка снаружи: заливка пункта её не закрывает. */
 .g-select-menu {
   box-sizing: border-box;
   width: 280px;
@@ -10,7 +10,7 @@
   background: var(--color-bg-surface);
   box-shadow: 0 0 0 1px var(--color-border-subtle);
 }
-.g-select-menu[data-size="m"] { width: 179px; }
+.g-select-menu[data-size="m"] { width: 180px; }
 .g-select-menu[data-size="s"] { width: 120px; }
 .g-field .g-select-menu { width: 100%; }
 .g-select-menu__item {
