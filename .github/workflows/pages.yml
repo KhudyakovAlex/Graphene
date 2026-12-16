@@ -26,6 +26,7 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.sha }}
 
+      # Номер кита не меняется, если push трогает только внешний вид витрины.
       - name: Record the next version
         if: github.event_name == 'push' && !startsWith(github.event.head_commit.message || '', 'Bump version to ')
         run: |
@@ -40,6 +41,20 @@ jobs:
               exit 0
               ;;
           esac
+          before="${{ github.event.before }}"
+          if [ "$before" = "0000000000000000000000000000000000000000" ]; then
+            before="$(git rev-parse HEAD^)"
+          fi
+          files="$(git diff --name-only "$before" HEAD)"
+          non_showcase="$(printf '%s\n' "$files" | grep -vE '^(examples/|\.github/workflows/pages\.yml$)' || true)"
+          other="$(printf '%s\n' "$non_showcase" | sed '/^$/d' | grep -vE '^(VERSION|package\.json|package-lock\.json)$' || true)"
+          if [ -z "$other" ]; then
+            extra="$(git diff -U0 "$before" HEAD -- package.json package-lock.json | grep -E '^[+-]' | grep -vE '^(---|\+\+\+)' | grep -vE '"version": "[0-9]+\.[0-9]+\.[0-9]+"' || true)"
+            if [ -z "$extra" ]; then
+              echo "Showcase appearance only. Kit version unchanged."
+              exit 0
+            fi
+          fi
           next=$(node scripts/bump-version.mjs)
           git add VERSION package.json package-lock.json
           git commit -m "Bump version to $next"

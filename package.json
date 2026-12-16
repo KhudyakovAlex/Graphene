@@ -1,6 +1,6 @@
 {
   "name": "@graphene/core",
-  "version": "1.0.4",
+  "version": "1.0.3",
   "private": true,
   "description": "Offline-first Vue 3 design system",
   "license": "UNLICENSED",
