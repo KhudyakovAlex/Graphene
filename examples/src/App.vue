@@ -805,8 +805,6 @@ const shellWidths = [1920, 1440, 1280] as const;
 
     <div class="site">
       <aside class="sidebar" aria-label="Разделы кита">
-        <a class="sidebar__link g-text-body-m" :class="{ 'sidebar__link--active': route === '#home' }" href="#home">Главная</a>
-        <p class="sidebar__title g-text-label-s">Кит</p>
         <a
           v-for="page in pages"
           :key="page.hash"
@@ -822,38 +820,6 @@ const shellWidths = [1920, 1440, 1280] as const;
           <div>
             <h1 class="g-text-display-l">Graphene</h1>
             <p class="home__version g-text-label-l">Версия {{ kitVersion }}</p>
-            <p class="home__text g-text-body-l">Витрина по страницам файла. На главной только уже открытые семьи.</p>
-          </div>
-        </div>
-        <div class="home__catalog">
-          <a v-for="page in pages" :key="page.hash" class="home__card" :href="page.hash">
-            <span class="g-text-display-s">{{ page.label }}</span>
-            <span class="home__card-lead g-text-body-m">{{ page.lead }}</span>
-          </a>
-        </div>
-        <div class="theme-compare">
-          <div v-for="mode in (['light', 'dark'] as const)" :key="mode" class="theme-compare__pane" :data-theme="mode">
-            <div class="theme-compare__head">
-              <span class="g-text-label-l">{{ mode === 'light' ? 'Светлая тема (light)' : 'Тёмная тема (dark)' }}</span>
-              <LinkText href="#button">Ссылка</LinkText>
-            </div>
-            <div class="theme-compare__row">
-              <Button family="primary" size="m">Primary</Button>
-              <Button family="danger" size="m">Danger</Button>
-              <Button family="secondary" size="m">Secondary</Button>
-              <Button family="primary" size="m" state="disabled">Disabled</Button>
-            </div>
-            <div class="theme-compare__row">
-              <LabelS name="hand" />
-              <LabelS name="astro" />
-              <LabelS name="yes" />
-              <LabelS name="no" />
-            </div>
-            <div class="theme-compare__fields">
-              <Field label="Обычное поле" placeholder="Введите значение" />
-              <Field label="Только чтение" model-value="Read-only" read-only />
-              <Field label="Ошибка" model-value="Неверный формат" error="Проверьте значение" />
-            </div>
           </div>
         </div>
       </section>
@@ -1926,7 +1892,6 @@ body { margin: 0; }
   padding: var(--space-16);
   background: var(--color-bg-surface);
 }
-.sidebar__title { margin: var(--space-8) 0 0; color: var(--color-fg-tertiary); }
 .sidebar__link {
   padding: var(--space-8);
   color: var(--color-fg-primary);
@@ -1948,22 +1913,6 @@ body { margin: 0; }
 }
 .home__logo { width: 180px; height: auto; }
 .home__version { margin: var(--space-8) 0 0; color: var(--color-fg-tertiary); }
-.home__text { margin: var(--space-16) 0 0; color: var(--color-fg-secondary); }
-.home__catalog {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-8);
-}
-.home__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  padding: var(--space-16);
-  color: inherit;
-  text-decoration: none;
-  background: var(--color-bg-canvas);
-}
-.home__card-lead { color: var(--color-fg-secondary); }
 h1, h2 { margin: 0; }
 .board {
   display: flex;
@@ -2076,37 +2025,6 @@ h1, h2 { margin: 0; }
 .icon-catalog__item .g-icon { width: 24px; height: 24px; }
 .icon-catalog__name { color: var(--color-fg-secondary); text-align: center; }
 .icon-catalog__size { color: var(--color-fg-tertiary); }
-.theme-compare {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-  gap: var(--space-16);
-}
-.theme-compare__pane {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-  padding: var(--space-24);
-  background: var(--color-bg-surface);
-  color: var(--color-fg-primary);
-  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
-}
-.theme-compare__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-12);
-}
-.theme-compare__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-8);
-}
-.theme-compare__fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: var(--space-12);
-}
 .shell-swatch {
   background: var(--color-bg-canvas);
   padding: var(--space-8);
