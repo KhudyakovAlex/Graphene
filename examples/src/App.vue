@@ -817,8 +817,8 @@ const shellWidths = [1920, 1440, 1280] as const;
       <section v-if="route === '#home'" class="home">
         <div class="home__head">
           <img class="home__logo" :src="logoUrl" alt="">
-          <div>
-            <h1 class="g-text-display-l">Graphene</h1>
+          <div class="home__copy">
+            <h1 class="home__title g-text-display-l">Graphene</h1>
             <p class="home__version g-text-label-l">Версия {{ kitVersion }}</p>
           </div>
         </div>
@@ -1900,19 +1900,26 @@ body { margin: 0; }
 .sidebar__link--active { background: var(--color-bg-selected); }
 .home {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-32);
   padding: var(--space-32);
-  background: var(--color-bg-surface);
 }
 .home__head {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: var(--space-32);
+  display: flex;
   align-items: center;
+  gap: var(--space-12);
 }
 .home__logo { width: 180px; height: auto; }
-.home__version { margin: var(--space-8) 0 0; color: var(--color-fg-tertiary); }
+.home__copy { display: flex; flex-direction: column; justify-content: center; }
+.home .home__title {
+  font-size: calc(var(--font-size-display-l) * 2);
+  line-height: 1;
+}
+.home .home__version {
+  margin: var(--space-8) 0 0;
+  color: var(--color-fg-tertiary);
+  /* 2× Label/L (14px) on the home lockup. */
+  font-size: 28px;
+  line-height: 1;
+}
 h1, h2 { margin: 0; }
 .board {
   display: flex;
