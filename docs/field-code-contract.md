@@ -68,22 +68,24 @@ BOOLEAN `Icon` по умолчанию выкл. В коде `icon?: IconName` �
 
 | Сет | Компонент | Подпись | Поле |
 |---|---|---|---|
-| `Text_input_L`, `Select_L` | 280 × 64 | 24, низ 8 | 280 × 40, поля 8 / 4 / 8 / 8 |
-| `Text_input_M`, `Select_M` | 180 × 52 | 20, низ 4 | 180 × 32, поля 8 / 4 / 8 / 8 |
+| `Text_input_L` | 280 × 64 | 24, низ 8 | 280 × 40, поля 8 / 4 / 8 / 16 |
+| `Select_L` | 280 × 64 | 24, низ 8 | 280 × 40, поля 8 / 4 / 8 / 8 |
+| `Text_input_M` | 180 × 52 | 20, низ 4 | 180 × 32, поля 4 / 4 / 4 / 12 |
+| `Select_M` | 180 × 52 | 20, низ 4 | 180 × 32, поля 8 / 4 / 8 / 8 |
 | `Text_input_S`, `Select_S` | 120 × 44 | 20, низ 4 | 120 × 24, поля 8 / 4 / 2 / 2 |
-| `Textarea_L` | 280 × 120 | 24, низ 8 | 280 × 96, поля 8 |
-| `Textarea_M` | 180 × 92 | 20, низ 4 | 180 × 72, поля 8 |
-| `Textarea_S` | 120 × 68 | 20, низ 4 | 120 × 48, поля 8 |
-| `Text_input_leftlabel_L` | 280 × 40, шаг 8 | слева, обжимка | 240 × 40, поля 8 / 4 / 8 / 8 |
-| `Text_input_leftlabel_M` | 180 × 32, шаг 8 | слева, обжимка | 144 × 32, поля 4 / 4 / 4 / 8 |
-| `Text_input_leftlabel_S` | 120 × 24, шаг 8 | слева, обжимка | 84 × 24, поля 2 / 4 / 2 / 4 |
+| `Textarea_L` | 280 × 120 | 24, низ 8 | 280 × 96, поля 12 / 16 / 8 / 16 |
+| `Textarea_M` | 180 × 92 | 20, низ 4 | 180 × 72, поля 8 / 12 / 8 / 12 |
+| `Textarea_S` | 120 × 68 | 20, низ 4 | 120 × 48, поля 4 / 8 / 8 / 8 |
+| `Text_input_leftlabel_L` | 280 × 40, шаг 8 | слева, обжимка | 240 × 40, поля 8 / 4 / 8 / 16 |
+| `Text_input_leftlabel_M` | 180 × 32, шаг 8 | слева, обжимка | 144 × 32, поля 4 / 4 / 4 / 12 |
+| `Text_input_leftlabel_S` | 120 × 24, шаг 8 | слева, обжимка | 84 × 24, поля 2 / 4 / 2 / 8 |
 | `Text_input_screen_name` | 120 × 25, поля 8 / 8 / 4 / 4 | нет | само тело |
 
-У left label компонент горизонтальный, шаг 8. `Label margin` обжат по тексту и по высоте равен полю, текст подписи по центру; шаг до `*` 2 px. `Field` и `Helper text margin` стоят в одном вертикальном автолейауте `Field column`, поэтому helper совпадает с левым и правым краем поля и при включённом Required. Helper высотой 17, по умолчанию скрыт и в высоту компонента не входит.
+У left label компонент горизонтальный, шаг 8. `Label margin` обжат по тексту и по высоте равен полю, текст подписи по центру; шаг до `*` 2 px. `Optional placeholder text` обжат по строке стиля, как `Input text`: L 17, M 15, S 13. `Field` и `Helper text margin` стоят в одном вертикальном автолейауте `Field column`, поэтому helper совпадает с левым и правым краем поля и при включённом Required. Helper высотой 17, по умолчанию скрыт и в высоту компонента не входит.
 
 ### Заливка `Text_input`
 
-Снято с кадра `Field`, вариант Default и остальные состояния того же сета. Обводка покоя — 1 px внутри со всех сторон. Подпись: блок `Label margin` 24 px, нижнее поле 8 px, шаг до `*` 2 px. Поле 40 px, внутренние поля 8 / 4 / 8 / 8.
+Снято с кадра `Field`, вариант Default и остальные состояния того же сета. Обводка покоя — 1 px внутри со всех сторон. Подпись: блок `Label margin` 24 px, нижнее поле 8 px, шаг до `*` 2 px. Поле 40 px, внутренние поля 8 / 4 / 8 / 16.
 
 | State | Поле | Обводка | Подпись | Текст |
 |---|---|---|---|---|
@@ -95,7 +97,7 @@ BOOLEAN `Icon` по умолчанию выкл. В коде `icon?: IconName` �
 | Disabled | `color/bg/disabled` | 1 px внутри `color/border/subtle` | `color/fg/disabled` | `color/fg/disabled` |
 | Read-only | `color/bg/disabled` | 1 px внутри `color/border/control` | tertiary | placeholder как Default, значение `color/fg/primary` |
 
-`Label text` обжат по глифам, шаг до `*` 2 px. `*` у L — `label/M`, у M и S — `label/S`, цвет `color/fg/danger`. Default — `color/border/default`: линия не главный элемент. Hover и Read-only — `color/border/control`. Error — `color/border/danger`. Disabled — `color/border/subtle`. То же кольцо Focus у M, S, Textarea и left label. Поля M: подпись 20 px с нижним полем 4 px, поле 32 px, внутренние 8 / 4 / 8 / 8. Поля S: подпись 20 px с нижним полем 4 px, поле 24 px, внутренние 8 / 4 / 2 / 2. Каретка S — `Button_icon_S` 12 px, глиф 10, поле кнопки 1 px. Textarea: поля 8 px со всех сторон, текст сверху. Высота textarea 96 / 72 / 48.
+`Label text` обжат по глифам, шаг до `*` 2 px. `*` у L — `label/M`, у M и S — `label/S`, цвет `color/fg/danger`. Default — `color/border/default`: линия не главный элемент. Hover и Read-only — `color/border/control`. Error — `color/border/danger`. Disabled — `color/border/subtle`. То же кольцо Focus у M, S, Textarea и left label. Поля M: подпись 20 px с нижним полем 4 px, поле 32 px. `Text_input_M` — внутренние 4 / 4 / 4 / 12, `Select_M` — 8 / 4 / 8 / 8. Поля S: подпись 20 px с нижним полем 4 px, поле 24 px, внутренние 8 / 4 / 2 / 2. Каретка S — `Button_icon_S` 12 px, глиф 10, поле кнопки 1 px. Textarea: слева и справа одинаково — L 16, M 12, S 8. Снизу 8 px, сверху L 12, M 8, S 4, текст сверху. Высота textarea 96 / 72 / 48.
 
 `Text_input_screen_name` без заливки. Пустой Default — текст `color/fg/secondary`. Заполненный Default и Read-only — нижняя линия `color/border/control`. Hover — `color/bg/surface-hover`. Focus и Error-Focus — кольцо 2 px снаружи, зазор 1 px.
 

@@ -41,14 +41,18 @@
   box-shadow: inset 0 0 0 1px var(--color-border-default);
 }
 .g-field__box > * { position: relative; z-index: 1; }
+.g-field[data-kind="text"][data-size="l"] .g-field__box { padding: var(--space-8) var(--space-4) var(--space-8) var(--space-16); } /* 02 Field, Text_input_L */
 .g-field[data-size="m"] .g-field__box { height: var(--space-32); }
+.g-field[data-kind="text"][data-size="m"] .g-field__box { padding: var(--space-4) var(--space-4) var(--space-4) var(--space-12); } /* 02 Field, Text_input_M */
 .g-field[data-size="s"] .g-field__box { height: var(--space-24); padding: var(--space-2) var(--space-4) var(--space-2) var(--space-8); }
 .g-field[data-kind="textarea"] .g-field__box { height: 96px; align-items: flex-start; padding: var(--space-8); } /* 02 Field, Textarea_L */
-.g-field[data-kind="textarea"][data-size="m"] .g-field__box { height: 72px; } /* 02 Field, Textarea_M */
-.g-field[data-kind="textarea"][data-size="s"] .g-field__box { height: var(--space-48); }
+.g-field[data-kind="textarea"][data-size="l"] .g-field__box { padding-top: var(--space-12); padding-right: var(--space-16); padding-left: var(--space-16); } /* 02 Field, Textarea_L */
+.g-field[data-kind="textarea"][data-size="m"] .g-field__box { height: 72px; padding-right: var(--space-12); padding-left: var(--space-12); } /* 02 Field, Textarea_M */
+.g-field[data-kind="textarea"][data-size="s"] .g-field__box { height: var(--space-48); padding-top: var(--space-4); } /* 02 Field, Textarea_S, верх */
 .g-field[data-kind="text-leftlabel"] .g-field__box { height: var(--space-40); }
-.g-field[data-kind="text-leftlabel"][data-size="m"] .g-field__box { height: var(--space-32); padding: var(--space-4) var(--space-4) var(--space-4) var(--space-8); }
-.g-field[data-kind="text-leftlabel"][data-size="s"] .g-field__box { height: var(--space-24); padding: var(--space-2) var(--space-4); }
+.g-field[data-kind="text-leftlabel"][data-size="l"] .g-field__box { padding-left: var(--space-16); } /* 02 Field, Text_input_leftlabel_L */
+.g-field[data-kind="text-leftlabel"][data-size="m"] .g-field__box { height: var(--space-32); padding: var(--space-4) var(--space-4) var(--space-4) var(--space-12); } /* 02 Field, Text_input_leftlabel_M */
+.g-field[data-kind="text-leftlabel"][data-size="s"] .g-field__box { height: var(--space-24); padding: var(--space-2) var(--space-4) var(--space-2) var(--space-8); } /* 02 Field, Text_input_leftlabel_S */
 /* DS_Graphene, 02 Field: каретка — INSTANCE Button_icon_M, глиф 12. */
 .g-field__caret {
   box-sizing: border-box;
