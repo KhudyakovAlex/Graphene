@@ -61,6 +61,8 @@ type SelectionState = "default" | "hover" | "focus" | "disabled" | "read-only";
 type SwitcherState = "default" | "hover" | "focus" | "disabled";
 
 const kitVersion = kitVersionFile.trim();
+const homeNow = new Date();
+const homeStamp = `${String(homeNow.getMonth() + 1).padStart(2, "0")}/${homeNow.getFullYear()}`;
 const theme = ref<"light" | "dark">("dark");
 const route = ref(window.location.hash || "#home");
 const liveField = ref<Record<string, string>>({});
@@ -815,13 +817,9 @@ const shellWidths = [1920, 1440, 1280] as const;
       </aside>
 
       <section v-if="route === '#home'" class="home">
-        <div class="home__head">
-          <img class="home__logo" :src="logoUrl" alt="">
-          <div class="home__copy">
-            <h1 class="home__title g-text-display-l">Graphene</h1>
-            <p class="home__version g-text-label-l">Версия {{ kitVersion }}</p>
-          </div>
-        </div>
+        <img class="home__logo" :src="logoUrl" alt="">
+        <h1 class="home__title g-text-display-l">Graphene {{ kitVersion }}</h1>
+        <p class="home__date g-text-body-l">{{ homeStamp }}</p>
       </section>
 
     <section v-if="route === '#icons'" class="board">
@@ -1900,24 +1898,26 @@ body { margin: 0; }
 .sidebar__link--active { background: var(--color-bg-selected); }
 .home {
   display: flex;
-  padding: var(--space-32);
-}
-.home__head {
-  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-12);
+  justify-content: center;
+  min-height: calc(100vh - 104px);
+  text-align: center;
 }
 .home__logo { width: 180px; height: auto; }
-.home__copy { display: flex; flex-direction: column; justify-content: center; }
 .home .home__title {
-  font-size: calc(var(--font-size-display-l) * 2);
+  margin: var(--space-64) 0 0;
+  /* Home splash. Larger than Display/L; the frame is not a text style. */
+  font-size: 56px;
+  font-weight: 400;
   line-height: 1;
 }
-.home .home__version {
-  margin: var(--space-8) 0 0;
+.home .home__date {
+  /* Gap under the title on the owner's home frame. Not on the space scale. */
+  margin: 104px 0 0;
   color: var(--color-fg-tertiary);
-  /* 2× Label/L (14px) on the home lockup. */
-  font-size: 28px;
+  font-size: var(--font-size-display-m);
+  font-weight: 400;
   line-height: 1;
 }
 h1, h2 { margin: 0; }
