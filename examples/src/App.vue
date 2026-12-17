@@ -61,8 +61,6 @@ type SelectionState = "default" | "hover" | "focus" | "disabled" | "read-only";
 type SwitcherState = "default" | "hover" | "focus" | "disabled";
 
 const kitVersion = kitVersionFile.trim();
-const homeNow = new Date();
-const homeStamp = `${String(homeNow.getMonth() + 1).padStart(2, "0")}/${homeNow.getFullYear()}`;
 const theme = ref<"light" | "dark">("dark");
 const route = ref(window.location.hash || "#home");
 const liveField = ref<Record<string, string>>({});
@@ -481,6 +479,16 @@ const pages = [
 function pageLead(hash: (typeof pages)[number]["hash"]) {
   return pages.find((page) => page.hash === hash)?.lead ?? "";
 }
+const homePages = [...pages].sort((a, b) => {
+  const order = (label: string) => Number(/^(\d+)/.exec(label)?.[1] ?? 99);
+  return order(a.label) - order(b.label);
+});
+const homeShots = import.meta.glob("./assets/home/**/*.png", { eager: true, import: "default" }) as Record<string, string>;
+function homeShot(hash: string) {
+  const id = hash.slice(1);
+  const folder = theme.value === "light" ? "light/" : "";
+  return homeShots[`./assets/home/${folder}${id}.png`];
+}
 
 const markerEvents = [
   "Обрыв контролируемой линии 16",
@@ -802,13 +810,13 @@ const shellWidths = [1920, 1440, 1280] as const;
         <img class="brand__logo" :src="logoUrl" alt="">
         <span class="brand__name g-text-display-m">Graphene</span>
       </a>
-      <Button family="secondary" size="s" :icon="theme === 'light' ? 'light-on' : 'light'" @click="setTheme(theme === 'light' ? 'dark' : 'light')">{{ theme === 'light' ? 'dark' : 'light' }}</Button>
+      <Button family="secondary" size="m" :icon="theme === 'light' ? 'light-on' : 'light'" @click="setTheme(theme === 'light' ? 'dark' : 'light')">{{ theme === 'light' ? 'dark' : 'light' }}</Button>
     </header>
 
     <div class="site">
       <aside class="sidebar" aria-label="Разделы кита">
         <a
-          v-for="page in pages"
+          v-for="page in homePages"
           :key="page.hash"
           class="sidebar__link g-text-body-m"
           :class="{ 'sidebar__link--active': route === page.hash }"
@@ -817,9 +825,21 @@ const shellWidths = [1920, 1440, 1280] as const;
       </aside>
 
       <section v-if="route === '#home'" class="home">
-        <img class="home__logo" :src="logoUrl" alt="">
-        <h1 class="home__title g-text-display-l">Graphene {{ kitVersion }}</h1>
-        <p class="home__date g-text-body-l">{{ homeStamp }}</p>
+        <div class="home__head">
+          <img class="home__logo" :src="logoUrl" alt="">
+          <div class="home__id">
+            <h1 class="home__title g-text-display-l">Graphene</h1>
+            <p class="home__version g-text-body-l">Версия {{ kitVersion }}</p>
+          </div>
+        </div>
+        <div class="home__grid">
+          <div v-for="page in homePages" :key="page.hash" class="home-card">
+            <a class="home-card__frame" :href="page.hash" :aria-label="page.label">
+              <img class="home-card__shot" :src="homeShot(page.hash)" alt="">
+            </a>
+            <LinkText :href="page.hash">{{ page.label }}</LinkText>
+          </div>
+        </div>
       </section>
 
     <section v-if="route === '#icons'" class="board">
@@ -1899,26 +1919,55 @@ body { margin: 0; }
 .home {
   display: flex;
   flex-direction: column;
+  gap: var(--space-32);
+  min-width: 0;
+  padding-top: var(--space-24);
+}
+.home__head {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: calc(100vh - 104px);
+  gap: var(--space-16);
+}
+.home__logo { width: 72px; height: auto; }
+.home__id { display: flex; flex-direction: column; gap: var(--space-4); }
+.home .home__version { margin: 0; color: var(--color-fg-tertiary); }
+.home__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-40) var(--space-32);
+}
+.home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  flex: 0 0 auto;
+}
+.home-card__frame {
+  box-sizing: border-box;
+  display: block;
+  line-height: 0;
+  padding-inline: var(--space-16);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-canvas);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.home-card__frame:focus-visible {
+  outline: var(--size-focus) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.home-card__shot {
+  display: block;
+  width: 560px;
+  height: auto;
+}
+.home-card > .g-link {
+  display: block;
+  max-width: 100%;
   text-align: center;
-}
-.home__logo { width: 180px; height: auto; }
-.home .home__title {
-  margin: var(--space-64) 0 0;
-  /* Home splash. Larger than Display/L; the frame is not a text style. */
-  font-size: 56px;
-  font-weight: 400;
-  line-height: 1;
-}
-.home .home__date {
-  /* Gap under the title on the owner's home frame. Not on the space scale. */
-  margin: 104px 0 0;
-  color: var(--color-fg-tertiary);
-  font-size: var(--font-size-display-m);
-  font-weight: 400;
-  line-height: 1;
 }
 h1, h2 { margin: 0; }
 .board {
