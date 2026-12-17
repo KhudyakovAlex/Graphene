@@ -15,6 +15,16 @@ function openFromFolder(): Plugin {
         .replaceAll(/\s+crossorigin(?:="[^"]*")?/g, "")
         .replaceAll('type="module"', "defer");
     },
+    generateBundle(_options, bundle) {
+      for (const item of Object.values(bundle)) {
+        if (item.type !== "chunk" || !item.code.includes("import.meta.url")) continue;
+        const dir = item.fileName.includes("/") ? item.fileName.slice(0, item.fileName.lastIndexOf("/") + 1) : "";
+        item.code = item.code.replace(
+          /new URL\((["'`])([^"'`]+)\1,\s*import\.meta\.url\)\.href/g,
+          (_match, _quote, file: string) => JSON.stringify(`./${dir}${file.replace(/^\.\//, "")}`),
+        );
+      }
+    },
   };
 }
 
